@@ -136,9 +136,8 @@ const INV_SQRT_E: f64 = 0.606_530_659_712_633_423_603_799_535;
 ///
 /// ```
 /// use lambert_w::OMEGA;
-/// use approx::assert_abs_diff_eq;
 ///
-/// assert_abs_diff_eq!(OMEGA * f64::exp(OMEGA), 1.0);
+/// assert_eq!(OMEGA * f64::exp(OMEGA), 1.0);
 /// ```
 #[allow(clippy::excessive_precision)]
 pub const OMEGA: f64 = 0.567_143_290_409_783_873;

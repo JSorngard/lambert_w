@@ -31,11 +31,11 @@ const NEG_INV_E: f32 = super::NEG_INV_E as f32;
 ///
 /// ```
 /// use lambert_w::lambert_w0f;
-/// use approx::assert_abs_diff_eq;
+/// use approx::assert_ulps_eq;
 ///
 /// let Ω = lambert_w0f(1.0);
 ///
-/// assert_abs_diff_eq!(Ω, 0.56714329);
+/// assert_ulps_eq!(Ω, 0.56714329, epsilon = 0.0, max_ulps = 1);
 /// ```
 ///
 /// #### Edge cases
