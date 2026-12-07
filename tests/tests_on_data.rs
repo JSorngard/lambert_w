@@ -161,7 +161,7 @@ fn test_lambert_w0_exp_at_random_values() {
             max_err = w0exp_err;
         }
         // println!("{w0exp_err} ulps error in w0(e^x) at {x}");
-        assert_only_ulps_eq!(actual, expected, max_ulps = W_MAX_ULPS);
+        assert_only_ulps_eq!(actual, expected, max_ulps = 1);
     }
     println!("max ulps error in w0exp at random values: {max_err}");
 }
