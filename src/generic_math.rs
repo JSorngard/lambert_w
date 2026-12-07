@@ -77,3 +77,11 @@ pub(crate) fn sqrt<T: Float>(x: T) -> T {
 pub(crate) fn ln<T: Float>(x: T) -> T {
     Float::ln(x)
 }
+
+/// Compute the exponential of `x`.
+///
+/// Just wraps the [`exp`](Float::exp) function from [`num_traits`].
+#[inline]
+pub(crate) fn exp<T: Float>(x: T) -> T {
+    Float::exp(x)
+}

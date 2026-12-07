@@ -7,7 +7,7 @@ mod common;
 mod test_data;
 
 use lambert_w::{
-    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1,
+    lambert_w0, lambert_w0_exp, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1,
 };
 use test_data::{
     SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS,
@@ -16,7 +16,7 @@ use test_data::{
 
 use common::{ulp_err32, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
-use crate::common::ulp_err64;
+use crate::{common::ulp_err64, test_data::W0EXP_RANDOM_ANSWERS};
 use approx::assert_ulps_eq;
 
 #[test]
@@ -148,4 +148,19 @@ fn test_lambert_wm1f_at_random_values() {
         assert_only_ulps_eq!(lambert_wm1f(x), expected, max_ulps = WF_MAX_ULPS);
     }
     println!("max ulps error in wm1f at random values: {max_err}");
+}
+
+#[test]
+fn test_lambert_w0_exp_at_random_values() {
+    let mut max_err = 0.0;
+    for (x, expected) in Box::new(W0EXP_RANDOM_ANSWERS) {
+        let actual = lambert_w0_exp(x);
+        let w0exp_err = ulp_err64(actual, expected);
+        if w0exp_err > max_err {
+            max_err = w0exp_err;
+        }
+        // println!("{w0exp_err} ulps error in w0(e^x) at {x}");
+        assert_only_ulps_eq!(actual, expected, max_ulps = W_MAX_ULPS);
+    }
+    println!("max ulps error in w0exp at random values: {max_err}");
 }
