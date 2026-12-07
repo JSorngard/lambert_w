@@ -85,3 +85,11 @@ pub(crate) fn ln<T: Float>(x: T) -> T {
 pub(crate) fn exp<T: Float>(x: T) -> T {
     Float::exp(x)
 }
+
+/// Compute `x` raised to the power of `n`.
+///
+/// Just wraps the [`powi`](Float::powi) function from [`num_traits`].
+#[inline]
+pub(crate) fn powi<T: Float>(x: T, n: i32) -> T {
+    Float::powi(x, n)
+}
