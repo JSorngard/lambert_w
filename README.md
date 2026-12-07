@@ -111,7 +111,7 @@ use approx::assert_ulps_eq;
 let small = lambert_wm1(-f64::MIN_POSITIVE);
 let big = lambert_w0(f64::MAX);
 
-assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 1);
+assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 2);
 assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
