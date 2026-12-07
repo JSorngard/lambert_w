@@ -280,7 +280,7 @@ const fn w0f_taylor_coefficients<const DEGREE: usize>() -> [f32; DEGREE] {
 pub fn lambert_w0_exp(z: f64) -> f64 {
     // log(f64::MAX), the largest z for which e^z fits in a 64-bit float.
     const MAX_Z: f64 = 709.782712893384;
-    // log(f64::MIN_POSITIVE), the smallest z for which e^z not 0.
+    // log(f64::MIN_POSITIVE), the smallest z for which e^z is not 0.
     const MIN_Z: f64 = -708.3964185322641;
     const LINEAR_THRESHOLD: f64 = 1e18;
 
