@@ -108,7 +108,7 @@ fn test_lambert_w0f_at_random_values() {
 #[test]
 fn test_lambert_wm1_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in WM1_RANDOM_ANSWERS {
+    for (x, expected) in Box::new(WM1_RANDOM_ANSWERS) {
         let actual = lambert_wm1(x);
         let wm1_err = ulp_err64(actual, expected);
         if wm1_err > max_err {
@@ -123,7 +123,7 @@ fn test_lambert_wm1_at_random_values() {
 #[test]
 fn test_sp_lambert_wm1_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in SP_WM1_RANDOM_ANSWERS {
+    for (x, expected) in Box::new(SP_WM1_RANDOM_ANSWERS) {
         let actual = sp_lambert_wm1(x);
         let sp_wm1_err = ulp_err64(actual, expected);
         if sp_wm1_err > max_err {
@@ -138,7 +138,7 @@ fn test_sp_lambert_wm1_at_random_values() {
 #[test]
 fn test_lambert_wm1f_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in WM1F_RANDOM_ANSWERS {
+    for (x, expected) in Box::new(WM1F_RANDOM_ANSWERS) {
         let actual = lambert_wm1f(x);
         let wm1f_err = ulp_err32(actual, expected);
         if wm1f_err > max_err {

@@ -160,3 +160,14 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
     critical_z_values = [f32(z) for z in critical_z_values[:-1]]
     print("Writing test cases for `lambert_wm1f` to file")
     print_test_cases(critical_z_values, f32, f32_next_down, f32_next_up, "WM1F_RANDOM_ANSWERS", "f32", f, branch=-1)
+
+    print("Writing test cases for `lambert_w0_exp` to file")
+    f.write("pub const W0EXP_RANDOM_ANSWERS: [(f64, f64); 10002] = [\n")
+    for i in range(10000):
+        x = mp.mpf(i)/9999
+        x *= 1e7
+        x -= 800
+        f.write(f"    ({float(x)}, {float(mp.lambertw(mp.exp(x)))}),\n")
+    f.write("    (1e20, 1e20),\n")
+    f.write(f"    (709.7827128933841, {float(mp.lambertw(mp.exp(709.7827128933841)))})\n")
+    f.write("];\n")

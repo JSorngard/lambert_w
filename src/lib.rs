@@ -290,20 +290,12 @@ pub fn lambert_w0_exp(z: f64) -> f64 {
         lambert_w0(exp(z))
     } else if z < LINEAR_THRESHOLD {
         let lnz = ln(z);
-        let mut w_new: f64 = 1.0;
         let mut w = z - lnz;
-        let mut err = f64::INFINITY;
-        while err > f64::EPSILON * w_new.abs().max(1.0) {
+        for _ in 0..2 {
             let lnw = ln(w);
-            /*let r = z - w - lnw;
-            w_new = w * exp(r / (1.0 + w) - w * r.powi(2) / (2.0 * (1.0 + w).powi(3))
-                + w * (2.0 * w - 1.0) * r.powi(3) / (6.0 * (1.0 + w).powi(5)));*/
-            
-            // The fourth-order Housholder iteration.
+            // The fourth-order Householder iteration.
             let r = w + lnw - z;
-            w_new = w - w*r*((w + 1.0).powi(2) + r/2.0)/((w + 1.0).powi(3) + (w + 1.0)*r + r.powi(2)/2.0);
-            err = (w_new - w).abs();
-            w = w_new;
+            w = w - w*r*((w + 1.0).powi(2) + r/2.0)/((w + 1.0).powi(3) + (w + 1.0)*r + r.powi(2)/2.0);
         }
         w
     } else {
