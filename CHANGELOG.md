@@ -5,11 +5,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-- Update transitive dev-dependencies.
-
-## [2.1.14] - 2026-12-07
-
 - Documentation improvements.
+- Update transitive dev-dependencies.
 
 ## [2.1.13] - 2026-11-28
 
