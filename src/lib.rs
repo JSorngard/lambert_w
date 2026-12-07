@@ -315,8 +315,8 @@ pub fn lambert_w0_exp(z: f64) -> f64 {
             let lnw = ln(w);
             // The fourth-order Householder iteration.
             let r = w + lnw - z;
-            w = w - w * r * (powi(w + 1.0, 2) + r / 2.0)
-                / (powi(w + 1.0, 3) + (w + 1.0) * r + powi(r, 2) / 2.0);
+            let wp1 = w + 1.0;
+            w = w - w * r * (powi(wp1, 2) + r / 2.0) / (powi(wp1, 3) + wp1 * r + powi(r, 2) / 2.0);
         }
         w
     } else {
