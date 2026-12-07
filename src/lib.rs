@@ -280,8 +280,8 @@ const fn w0f_taylor_coefficients<const DEGREE: usize>() -> [f32; DEGREE] {
 /// 
 /// This function is useful for large z where e^z would overflow but W_0(e^z) is still perfectly representable.
 /// 
-/// This function uses an initial guess of z - ln(z) and performs two iterations of a fourth order Householder method to refine the guess.
-/// As a result this function is very accurate, but much slower than the functions that use Fukushima's method.
+/// This function uses an initial guess of z - ln(z) and performs two iterations of the fourth order [Householder's method](https://en.wikipedia.org/wiki/Householder%27s_method) to refine the guess.
+/// As a result this function is very accurate, but much slower than the functions that use Fukushima's method due to the in total three calls to the logarithm function.
 pub fn lambert_w0_exp(z: f64) -> f64 {
     // log(f64::MAX), the largest z for which e^z fits in a 64-bit float.
     const MAX_Z: f64 = 709.782712893384;
