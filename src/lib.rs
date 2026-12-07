@@ -306,7 +306,7 @@ pub fn lambert_w0_exp(z: f64) -> f64 {
         w
     } else {
         // z is so large that we can just return z, since W_0(e^z) ~ z for large z.
-        // z can also be NaN. but in that case we want to return NaN, which this branch does in that situation.
+        // z can also be NaN, but in that case we want to return NaN, which this branch does in that situation.
         z
     }
 }
