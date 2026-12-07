@@ -51,7 +51,8 @@ with only 24 bits, and thus larger lookup tables.
 This crate can evaluate the approximation with 24 bits of accuracy on
 32-bit floats, even though it is defined on 64-bit floats in Fukushima's paper.
 This results in an accuracy reduction to 20-23 bits far from the branch point,
-and lower still close to it.
+and lower still close to it. If this accuracy reduction is unacceptable you
+can use the 64-bit functions with 24 bits of accuracy and cast the result to `f32`.
 
 ## Examples
 
@@ -65,20 +66,28 @@ use approx::assert_ulps_eq;
 
 let Ω = lambert_w0(1.0);
 
-assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 8);
-assert_ulps_eq!(Ω * f64::exp(Ω), 1.0, epsilon = 0.0, max_ulps = 8);
+assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 1);
+assert_ulps_eq!(Ω * f64::exp(Ω), 1.0, epsilon = 0.0, max_ulps = 1);
 ```
+
+Here the answer is asserted to be within at most 1 ulp from the closest `f64`
+to the true answer. One ulp lets the answer be one floating point value "off"
+the true answer. The functions `lambert_w0` and `lambert_wm1` in the example above
+guarantee at least 50 bits of accuracy, which means that the result can be
+at most 2^(53 - 50) - 1 = 7 ulps wrong. The examples in the documentation of
+this crate will accept the smallest error that passes the test.
 
 Evaluate the secondary branch of the Lambert W function at -ln(2)/2:
 
 ```rust
 use lambert_w::lambert_wm1;
-use approx::assert_ulps_eq;
 
 let mln4 = lambert_wm1(-f64::ln(2.0) / 2.0);
 
-assert_ulps_eq!(mln4, -f64::ln(4.0));
+assert_eq!(mln4, -f64::ln(4.0));
 ```
+
+This example happend to not have any error, in those cases we use `assert_eq!`.
 
 Do it on 32-bit floats:
 
@@ -89,8 +98,8 @@ use approx::assert_ulps_eq;
 let Ω = lambert_w0f(1.0);
 let mln4 = lambert_wm1f(-f32::ln(2.0) / 2.0);
 
-assert_ulps_eq!(Ω, 0.56714329);
-assert_ulps_eq!(mln4, -f32::ln(4.0));
+assert_ulps_eq!(Ω, 0.56714329, epsilon = 0.0, max_ulps = 1);
+assert_ulps_eq!(mln4, -f32::ln(4.0), epsilon = 0.0, max_ulps = 1);
 ```
 
 The implementation can handle extreme inputs just as well:
@@ -102,8 +111,8 @@ use approx::assert_ulps_eq;
 let small = lambert_wm1(-f64::MIN_POSITIVE);
 let big = lambert_w0(f64::MAX);
 
-assert_ulps_eq!(small, -714.9686572379665);
-assert_ulps_eq!(big, 703.2270331047702);
+assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 2);
+assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
 The macros in the examples above that compare floating point values are from the

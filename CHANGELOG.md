@@ -7,6 +7,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Update transitive dev-dependencies.
 
+## [2.1.14] - 2026-12-07
+
+- Documentation improvements.
+
+## [2.1.13] - 2026-11-28
+
+- Documentation improvements.
+- Update the `rand` dev-dependency.
+
 ## [2.1.12] - 2026-11-21
 
 - Increase the accuracy of `lambert_w0` near zero from an error of 8 ulps to 7.

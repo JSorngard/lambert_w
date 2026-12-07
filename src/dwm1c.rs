@@ -26,11 +26,10 @@ use crate::{
 ///
 /// ```
 /// use lambert_w::lambert_wm1;
-/// use approx::assert_abs_diff_eq;
 ///
 /// let mln4 = lambert_wm1(-f64::ln(2.0) / 2.0);
 ///
-/// assert_abs_diff_eq!(mln4, -f64::ln(4.0));
+/// assert_eq!(mln4, -f64::ln(4.0));
 /// ```
 ///
 /// #### Edge cases
