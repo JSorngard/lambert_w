@@ -37,25 +37,28 @@ def f64_next_up(x: float) -> float:
 
 NUM_RANDOM_VALUES_PER_SECTION: int = 1_000
 
-def print_test_cases(critical_z_values: list[float], cast, next_down, next_up, name: str, rust_type: str, output, branch=0):
+def print_test_cases(critical_z_values: list[float], cast, next_down, next_up, name: str, rust_type: str, output, function):
     z_values = []
-    branch_stop = math.inf if branch == 0 else 0
-    for lower_value, upper_value in zip(critical_z_values, critical_z_values[1:] + [branch_stop], strict = True):
+    for lower_value, upper_value in zip(critical_z_values[:-1], critical_z_values[1:], strict = True):
         z_values += [cast(lower_value), cast(next_up(cast(lower_value))), cast(next_down(cast(upper_value)))]
         z_values += sorted(list(map(cast, (np.random.rand(NUM_RANDOM_VALUES_PER_SECTION)*(upper_value - lower_value) + lower_value).tolist())))
-    z_set = sorted({z for z in z_values if z != math.inf and not np.isnan(z) and not (z >= 0 and branch == -1)})
+    z_set = sorted({z for z in z_values if z != math.inf and not np.isnan(z)})
     output.write("/// z-values and the corresponding values of W0(z) evaluated with mpmath in python.\n")
     output.write(f"pub const {name}: [({rust_type}, {rust_type}); {len(z_set)}] = [\n")
     for x in z_set:
         with mp.workdps(100):
-            try:
-                mpw = mp.lambertw(mp.mpf(x), k=branch)
-                w = float(mpw)
-            except TypeError as e:
-                print(f"failed at {x=}, {mpw=}")
-                raise e
+            mpw = function(mp.mpf(x))
+            if isinstance(mpw, mp.mpc):
+                print(f"Skipping {mpw} at {x=}")
+                continue
+            w = float(mpw)
             expected = cast(w)
-        output.write(f"    ({repr(x)}, {repr(expected)}),\n")
+            if np.isinf(expected):
+                if expected < 0:
+                    expected = "-" + rust_type + "::INFINITY"
+                else:
+                    expected = rust_type + "::INFINITY"
+        output.write(f"    ({repr(x)}, {expected}),\n")
     output.write("];\n")
 
 np.random.seed(2026102821)
@@ -86,9 +89,10 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
         2.199_937_348_793_099_977_5e18,
         3.968_539_219_834_401_615_5e19,
         1.412_707_514_527_465_206_9e104,
+        np.inf
     ]
     print("Writing the test cases for `lambert_w0` to file")
-    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "W0_RANDOM_ANSWERS", "f64", f)
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "W0_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(x))
 
     critical_z_values = [
         -0.3678794411714423,
@@ -115,15 +119,16 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
         1.532_693_858_990_176_659_2e19,
         4.103_565_939_888_539_413_5e20,
         2.172_370_661_049_060_431_7e141,
+        np.inf
     ]
 
     print("Writing the test cases for `sp_lambert_w0` to file")
-    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "SP_W0_RANDOM_ANSWERS", "f64", f)
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "SP_W0_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(x))
 
-    critical_z_values = [f32(z) for z in critical_z_values[:-1]]
+    critical_z_values = [f32(z) for z in critical_z_values[:-2]]
     critical_z_values[0] = f32(-0.367_879_42)
     print("Writing the test cases for `lambert_w0f` to file")
-    print_test_cases(critical_z_values, f32, f32_next_down, f32_next_up, "W0F_RANDOM_ANSWERS", "f32", f)
+    print_test_cases(critical_z_values, f32, f32_next_down, f32_next_up, "W0F_RANDOM_ANSWERS", "f32", f, lambda x: mp.lambertw(x))
 
     critical_z_values= [
         -0.3678794411714423,
@@ -137,10 +142,11 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
         -0.000_077_447_159_838_062_184_354,
         -4.580_811_969_815_817_317_4e-17,
         -6.107_367_223_659_479_298_2e-79,
+        0
     ]
 
     print("Writing test cases for `lambert_wm1` to file")
-    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "WM1_RANDOM_ANSWERS", "f64", f, branch=-1)
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "WM1_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(x,k=-1))
 
     critical_z_values = [
         -0.207_293_777_640_384_138_99,
@@ -152,11 +158,28 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
         -0.000_074_906_612_036_101_435_088,
         -1.096_244_452_641_099_391_9e-19,
         -2.509_609_929_994_590_145_5e-136,
+        0
     ]
 
     print("Writing test cases for `sp_lambert_wm1` to file")
-    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "SP_WM1_RANDOM_ANSWERS", "f64", f, branch=-1)
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "SP_WM1_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(x,k=-1))
 
     critical_z_values = [f32(z) for z in critical_z_values[:-1]]
     print("Writing test cases for `lambert_wm1f` to file")
-    print_test_cases(critical_z_values, f32, f32_next_down, f32_next_up, "WM1F_RANDOM_ANSWERS", "f32", f, branch=-1)
+    print_test_cases(critical_z_values, f32, f32_next_down, f32_next_up, "WM1F_RANDOM_ANSWERS", "f32", f, lambda x: mp.lambertw(x,k=-1))
+
+
+    critical_z_values = [
+        -744.440_071_921_381_2,
+        709.782_712_893_384,
+        1043.967_877_686_455_7,
+        5_057.669_176_436_761,
+        52_668.852_722_536_12,
+        1_054_315.546_865_141_7,
+        633_997_574.076_739,
+        5.764_607_523_034_236e+17,
+        1e20,
+        np.inf
+    ]
+    print("Writing test cases for `lambert_w0_exp` to file")
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "W0EXP_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(mp.exp(x)))
