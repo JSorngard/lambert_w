@@ -33,27 +33,27 @@ use crate::{
 /// ```
 pub fn lambert_w0_exp(z: f64) -> f64 {
     // log(f64::MAX), the largest z for which e^z fits in a 64-bit float.
-    const MAX_Z: f64 = 709.782712893384;
+    const MAX_Z: f64 = 709.782_712_893_384;
     // log(f64::next_up(0).ln()), the smallest z for which e^z is not 0.
-    const MIN_Z: f64 = -744.4400719213812;
+    const MIN_Z: f64 = -744.440_071_921_381_2;
 
     if z < MIN_Z {
         0.0
     } else if z <= MAX_Z {
         lambert_w0(exp(z))
-    } else if z <= 5.764607523034236e+17 {
+    } else if z <= 5.764_607_523_034_236e+17 {
         // The critical values in these if statements were determined by the python script `w0exp_critical_values.py` in the `scripts` folder in this crate.
         let lnz = ln(z);
         let mut w = z - lnz;
-        if z <= 633997574.076739 {
+        if z <= 633_997_574.076_739 {
             w += lnz / z;
-            if z <= 1054315.5468651417 {
+            if z <= 1_054_315.546_865_141_7 {
                 w += lnz * polynomial(lnz, [-2.0, 1.0]) / (2.0 * powi(z, 2));
-                if z <= 52668.85272253612 {
+                if z <= 52_668.852_722_536_12 {
                     w += lnz * polynomial(lnz, [6.0, -9.0, 2.0]) / (6.0 * powi(z, 3));
-                    if z <= 5057.669176436761 {
+                    if z <= 5_057.669_176_436_761 {
                         w += lnz * polynomial(lnz, [-24.0, 72.0, -44.0, 6.0]) / (24.0 * powi(z, 4));
-                        if z <= 1043.9678776864557 {
+                        if z <= 1_043.967_877_686_455_7 {
                             w += lnz * polynomial(lnz, [120.0, -600.0, 700.0, -250.0, 24.0])
                                 / (120.0 * powi(z, 5))
                             // We don't need more terms since this is accurate down to z = 701.7347234759801, which is less than MAX_Z.
