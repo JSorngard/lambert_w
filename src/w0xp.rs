@@ -13,8 +13,7 @@ use crate::{
 ///
 /// This function is useful for large z where e^z would overflow but W_0(e^z) is still perfectly representable.
 ///
-/// For values between around -744 and 709 this function calls [`lambert_w0`] with an argument of `exp(z)`,
-/// for smaller values it returns 0,
+/// For values up to slightly above 709 this function calls [`lambert_w0`] with an argument of `exp(z)`,
 /// and for larger values it uses the asymptotic form of the W-function (the smaller `z` is the more terms are used).
 /// This results in at most a single call to the logarithm function.
 ///
@@ -32,10 +31,10 @@ use crate::{
 /// assert_eq!(w, 993.09916947238910);
 /// ```
 pub fn lambert_w0_exp(z: f64) -> f64 {
-    // log(f64::MAX), the largest z for which e^z fits in a 64-bit float.
+    // `f64::MAX.ln()`, the largest z for which e^z fits in a 64-bit float.
     const MAX_Z: f64 = 709.782_712_893_384;
-    // log(f64::next_up(0).ln()), the smallest z for which e^z is not 0.
-    const MIN_Z: f64 = -744.440_071_921_381_2;
+    // This threshold is set a fair bit below `f64::next_up(0.0).ln()`, just to ensure we don't skip computing the actual subnormal answer.
+    const MIN_Z: f64 = -747.0;
 
     if z < MIN_Z {
         0.0
