@@ -310,6 +310,7 @@ pub fn lambert_w0_exp(z: f64) -> f64 {
     } else if z <= MAX_Z {
         lambert_w0(exp(z))
     } else if z <= 5.764607523034236e+17 {
+        // The critical values in these if statements were determined by the python script `w0exp_critical_values.py` in the `scripts` folder in this crate.
         let lnz = ln(z);
         let mut w = z - lnz;
         if z <= 633997574.076739 {
