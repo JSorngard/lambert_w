@@ -1,3 +1,9 @@
+// Copyright 2026 Johanna Sörngård
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+//! This module contains the implementation of W_0(e^z), the principal branch of e^z.
+//! The accuracy is generally within one ulp, except for inputs between -744 and 709 where it is 7 ulps.
+
 use crate::{
     generic_math::{exp, ln, polynomial, powi},
     lambert_w0,
