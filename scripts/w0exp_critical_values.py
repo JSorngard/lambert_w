@@ -58,6 +58,6 @@ while ma > 709.782712893384:
 import sympy as sp
 z = sp.symbols('z')
 print("term 1 is: z")
-print("term 2 is: -ln(z)")
+print("term 2 is: -log(z)")
 for approx_id in range(approx_id - 2):
     print(f"term {approx_id + 3} is: {term(z, approx_id+1, ln=sp.ln, factorial=sp.factorial)}")
