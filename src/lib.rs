@@ -50,6 +50,8 @@ pub use swm1f::lambert_wm1f;
 
 use generic_math::{exp, ln, powi};
 
+use crate::generic_math::polynomial;
+
 /// The floating point value closest to the negative reciprocal of e (-1/e), the branch point of the W function.
 ///
 /// ```text
@@ -300,23 +302,32 @@ const fn w0f_taylor_coefficients<const DEGREE: usize>() -> [f32; DEGREE] {
 pub fn lambert_w0_exp(z: f64) -> f64 {
     // log(f64::MAX), the largest z for which e^z fits in a 64-bit float.
     const MAX_Z: f64 = 709.782712893384;
-    // log(f64::MIN_POSITIVE), the smallest z for which e^z is not 0.
-    const MIN_Z: f64 = -708.3964185322641;
-    const LINEAR_THRESHOLD: f64 = 1e18;
+    // log(f64::next_up(0).ln()), the smallest z for which e^z is not 0.
+    const MIN_Z: f64 = -744.4400719213812;
 
     if z < MIN_Z {
         0.0
     } else if z <= MAX_Z {
         lambert_w0(exp(z))
-    } else if z < LINEAR_THRESHOLD {
+    } else if z <= 5.764607523034236e+17 {
         let lnz = ln(z);
         let mut w = z - lnz;
-        for _ in 0..2 {
-            let lnw = ln(w);
-            // The fourth-order Householder iteration.
-            let r = w + lnw - z;
-            let wp1 = w + 1.0;
-            w = w - w * r * (powi(wp1, 2) + r / 2.0) / (powi(wp1, 3) + wp1 * r + powi(r, 2) / 2.0);
+        if z <= 633997574.076739 {
+            w += lnz / z;
+            if z <= 1054315.5468651417 {
+                w += lnz * polynomial(lnz, [-2.0, 1.0]) / (2.0 * powi(z, 2));
+                if z <= 52668.85272253612 {
+                    w += lnz * polynomial(lnz, [6.0, -9.0, 2.0]) / (6.0 * powi(z, 3));
+                    if z <= 5057.669176436761 {
+                        w += lnz * polynomial(lnz, [-24.0, 72.0, -44.0, 6.0]) / (24.0 * powi(z, 4));
+                        if z <= 1043.9678776864557 {
+                            w += lnz * polynomial(lnz, [120.0, -600.0, 700.0, -250.0, 24.0])
+                                / (120.0 * powi(z, 5))
+                            // We don't need more terms since this is accurate down to z = 701.7347234759801, which is less than MAX_Z.
+                        }
+                    }
+                }
+            }
         }
         w
     } else {
