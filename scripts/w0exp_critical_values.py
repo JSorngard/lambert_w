@@ -1,3 +1,5 @@
+"""This script was used to determine the critical values and terms in the implementation of `lambert_w0_exp()` in this crate."""
+
 from mpmath import *
 
 mp.dps = 100
