@@ -282,9 +282,10 @@ const fn w0f_taylor_coefficients<const DEGREE: usize>() -> [f32; DEGREE] {
 ///
 /// This function is useful for large z where e^z would overflow but W_0(e^z) is still perfectly representable.
 ///
-/// For values between ~709 and 1e18 this function uses an initial guess of z - ln(z) and performs two iterations of the fourth order [Householder's method](https://en.wikipedia.org/wiki/Householder%27s_method) to refine the guess.
-/// For other values it uses various fast paths.
-/// As a result this function is very accurate, but often much slower than the functions that use Fukushima's method due to the in total three calls to the logarithm function.
+/// For values between around -744 and 709 this function calls [`lambert_w0`] with an argument of `exp(z)`,
+/// for smaller values it returns 0,
+/// and for larger values it uses the asymptotic form of the W-function (the smaller `z` is the more terms are used).
+/// This results in a most a single call to the logarithm function.
 ///
 /// # Example
 ///
