@@ -8,8 +8,9 @@ mod common;
 use common::{SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
 use lambert_w::{
-    lambert_w, lambert_w0, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f, sp_lambert_w0,
-    sp_lambert_wm1, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN,
+    lambert_w, lambert_w0, lambert_w0_exp, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f,
+    sp_lambert_w0, sp_lambert_wm1, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN,
+    SMALLEST_F64_IN_DOMAIN,
 };
 
 use approx::{assert_abs_diff_eq, assert_relative_eq, assert_ulps_eq};
@@ -912,4 +913,11 @@ fn principal_branches_satisfy_inverse_identity_near_zero() {
         let w = lambert_w0f(x);
         assert_relative_eq!(w * w.exp(), x);
     }
+}
+
+#[test]
+fn w0_exp_at_some_special_values() {
+    assert_eq!(lambert_w0_exp(-1000.0), 0.0);
+    assert_eq!(lambert_w0_exp(1e300), 1e300);
+    assert_only_ulps_eq!(lambert_w0_exp(0.0), OMEGA, max_ulps = W_MAX_ULPS);
 }
