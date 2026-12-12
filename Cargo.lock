@@ -294,7 +294,7 @@ dependencies = [
 
 [[package]]
 name = "lambert_w"
-version = "2.1.14"
+version = "2.2.0"
 dependencies = [
  "approx",
  "criterion",
