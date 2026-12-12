@@ -285,7 +285,7 @@ const fn w0f_taylor_coefficients<const DEGREE: usize>() -> [f32; DEGREE] {
 /// For values between around -744 and 709 this function calls [`lambert_w0`] with an argument of `exp(z)`,
 /// for smaller values it returns 0,
 /// and for larger values it uses the asymptotic form of the W-function (the smaller `z` is the more terms are used).
-/// This results in a most a single call to the logarithm function.
+/// This results in at most a single call to the logarithm function.
 ///
 /// # Example
 ///
