@@ -33,7 +33,9 @@ def w0_exp_approximations(x, num_terms: int):
         case _other:
             return x - ln(x) + sum([term(x, ell+1) for ell in range(num_terms-1)])
 
-for approx_id in range(7):
+ma = inf
+approx_id = 0
+while ma > 709.782712893384:
     mi = 700
     ma = 1e18
     m = inf
@@ -51,10 +53,11 @@ for approx_id in range(7):
         i += 1
 
     print(f"{approx_id + 1} terms gives a critical value of {ma} after {i} iterations")
+    approx_id += 1
 
 import sympy as sp
 z = sp.symbols('z')
 print("term 1 is: z")
 print("term 2 is: -ln(z)")
-for approx_id in range(5):
+for approx_id in range(approx_id - 2):
     print(f"term {approx_id + 3} is: {term(z, approx_id+1, ln=sp.ln, factorial=sp.factorial)}")
