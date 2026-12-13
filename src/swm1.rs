@@ -12,8 +12,8 @@
 #![allow(clippy::excessive_precision)]
 
 use crate::{
-    generic_math::{ln, rational_function, sqrt},
     INV_SQRT_E, NEG_INV_E, NEG_INV_E_CORRECTION, SMALLEST_F64_IN_DOMAIN,
+    generic_math::{ln, rational_function, sqrt},
 };
 
 /// The secondary branch of the Lambert W function computed to 24 bits of accuracy on 64-bit floats with Fukushima's method[^1].

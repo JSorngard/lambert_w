@@ -8,9 +8,8 @@
 
 use crate::generic_math::{ln, polynomial, rational_function, sqrt};
 use crate::{
-    w0f_taylor_coefficients, NEG_INV_E_CORRECTION_32_BIT,
-    PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD, PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD,
-    SMALLEST_F32_IN_DOMAIN,
+    NEG_INV_E_CORRECTION_32_BIT, PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD,
+    PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD, SMALLEST_F32_IN_DOMAIN, w0f_taylor_coefficients,
 };
 
 const NEG_INV_E: f32 = super::NEG_INV_E as f32;

@@ -5,17 +5,17 @@
 
 mod common;
 
-use common::{SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
+use common::{SP_W_MAX_ULPS, W_MAX_ULPS, WF_MAX_ULPS};
 
 use lambert_w::{
-    lambert_w, lambert_w0, lambert_w0_exp, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f,
-    sp_lambert_w0, sp_lambert_wm1, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN,
-    SMALLEST_F64_IN_DOMAIN,
+    NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN, lambert_w, lambert_w0,
+    lambert_w0_exp, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f, sp_lambert_w0,
+    sp_lambert_wm1,
 };
 
 use approx::{assert_abs_diff_eq, assert_relative_eq, assert_ulps_eq};
 
-use rand::{distr::Uniform, rngs::SmallRng, RngExt, SeedableRng};
+use rand::{RngExt, SeedableRng, distr::Uniform, rngs::SmallRng};
 
 const RANDOM_TEST_SIZE: usize = 1_000_000;
 
@@ -801,12 +801,16 @@ fn test_lambert_w() {
     assert!(lambert_w(0, f64::INFINITY, 0.0, err_tol).1.is_nan());
     assert!(lambert_w(0, 0.0, f64::INFINITY, err_tol).0.is_nan());
     assert!(lambert_w(0, 0.0, f64::INFINITY, err_tol).1.is_nan());
-    assert!(lambert_w(0, f64::INFINITY, f64::INFINITY, err_tol)
-        .0
-        .is_nan());
-    assert!(lambert_w(0, f64::INFINITY, f64::INFINITY, err_tol)
-        .1
-        .is_nan());
+    assert!(
+        lambert_w(0, f64::INFINITY, f64::INFINITY, err_tol)
+            .0
+            .is_nan()
+    );
+    assert!(
+        lambert_w(0, f64::INFINITY, f64::INFINITY, err_tol)
+            .1
+            .is_nan()
+    );
 }
 
 #[test]
@@ -879,12 +883,16 @@ fn test_lambert_wf() {
     assert!(lambert_wf(0, f32::INFINITY, 0.0, err_tol).1.is_nan());
     assert!(lambert_wf(0, 0.0, f32::INFINITY, err_tol).0.is_nan());
     assert!(lambert_wf(0, 0.0, f32::INFINITY, err_tol).1.is_nan());
-    assert!(lambert_wf(0, f32::INFINITY, f32::INFINITY, err_tol)
-        .0
-        .is_nan());
-    assert!(lambert_wf(0, f32::INFINITY, f32::INFINITY, err_tol)
-        .1
-        .is_nan());
+    assert!(
+        lambert_wf(0, f32::INFINITY, f32::INFINITY, err_tol)
+            .0
+            .is_nan()
+    );
+    assert!(
+        lambert_wf(0, f32::INFINITY, f32::INFINITY, err_tol)
+            .1
+            .is_nan()
+    );
 }
 
 #[test]
