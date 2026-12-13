@@ -3,6 +3,12 @@
 This file contains the changes to the crate since version 0.1.1.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Bump MSRV to 1.86.
+- Update transitive dev-dependencies.
+- Use the 2024 edition.
+
 ## [2.2.0] - 2026-12-12
 
 - Add the function `lambert_w0_exp` which returns W0(e^z) without undue overflow.

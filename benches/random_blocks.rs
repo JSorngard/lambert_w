@@ -4,15 +4,15 @@
 
 use core::{hint::black_box, ops::RangeBounds};
 use criterion::{
-    criterion_group, criterion_main, measurement::WallTime, BenchmarkGroup, Criterion,
+    BenchmarkGroup, Criterion, criterion_group, criterion_main, measurement::WallTime,
 };
 use lambert_w::{
-    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1, NEG_INV_E,
+    NEG_INV_E, lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1,
 };
 use rand::{
+    RngExt, SeedableRng,
     distr::uniform::{SampleRange, SampleUniform},
     rngs::SmallRng,
-    RngExt, SeedableRng,
 };
 use std::time::Instant;
 

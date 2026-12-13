@@ -6,18 +6,17 @@
 mod common;
 mod test_data;
 
+use common::{SP_W_MAX_ULPS, W_MAX_ULPS, WF_MAX_ULPS, ulp_err32, ulp_err64};
 use lambert_w::{
     lambert_w0, lambert_w0_exp, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0,
     sp_lambert_wm1,
 };
 use test_data::{
-    SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS,
-    W0_NEAR_ZERO_ANSWERS, W0_RANDOM_ANSWERS, WM1F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS,
+    SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0_NEAR_ZERO_ANSWERS, W0_RANDOM_ANSWERS,
+    W0EXP_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS,
+    WM1F_RANDOM_ANSWERS,
 };
 
-use common::{ulp_err32, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
-
-use crate::{common::ulp_err64, test_data::W0EXP_RANDOM_ANSWERS};
 use approx::assert_ulps_eq;
 
 #[test]

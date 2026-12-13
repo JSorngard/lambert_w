@@ -7,10 +7,10 @@
 
 use kuva::{
     backend::svg::SvgBackend,
-    plot::{legend::LegendPosition, LinePlot},
+    plot::{LinePlot, legend::LegendPosition},
     render::{layout::Layout, plots::Plot, render::render_multiple},
 };
-use lambert_w::{lambert_w0, lambert_wm1, SMALLEST_F64_IN_DOMAIN};
+use lambert_w::{SMALLEST_F64_IN_DOMAIN, lambert_w0, lambert_wm1};
 
 fn main() {
     const X_MAX: f64 = 5.0;
