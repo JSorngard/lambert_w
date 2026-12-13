@@ -14,10 +14,10 @@ use crate::{
 /// This function is useful for large z where e^z would overflow but W_0(e^z) is still perfectly representable.
 ///
 /// For values up to slightly above 709 this function calls [`lambert_w0`] with an argument of `exp(z)`,
-/// and for larger values it uses the asymptotic form of the W-function (the smaller `z` is the more terms are used).
+/// and for larger values it uses the asymptotic form of the W-function [^1] (the smaller `z` is the more terms are used).
 /// This results in at most a single call to the logarithm function.
 ///
-/// # Example
+/// ## Example
 ///
 /// Basic usage:
 ///
@@ -30,6 +30,10 @@ use crate::{
 ///
 /// assert_eq!(w, 993.09916947238910);
 /// ```
+/// 
+/// ## Reference
+/// 
+/// [^1]: Corless, R.M., Gonnet, G.H., Hare, D.E.G. *et al*. **On the LambertW function**. Adv Comput Math 5, 329–359 (1996). DOI: [10.1007/BF02124750](https://doi.org/10.1007/BF02124750).
 pub fn lambert_w0_exp(z: f64) -> f64 {
     // `f64::MAX.ln()`, the largest z for which e^z fits in a 64-bit float.
     const MAX_Z: f64 = 709.782_712_893_384;
