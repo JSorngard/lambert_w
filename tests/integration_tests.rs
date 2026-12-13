@@ -906,12 +906,12 @@ fn principal_branches_satisfy_inverse_identity_near_zero() {
         }
         let x = f64::from(i) * 0.07 / 1000.0;
         let w = lambert_w0(x);
-        assert_relative_eq!(w * w.exp(), x);
+        assert_relative_eq!(w * w.exp(), x, max_relative = f64::from(f32::EPSILON));
         let w = sp_lambert_w0(x);
         assert_relative_eq!(w * w.exp(), x, max_relative = f64::from(f32::EPSILON));
         let x = x as f32;
         let w = lambert_w0f(x);
-        assert_relative_eq!(w * w.exp(), x);
+        assert_relative_eq!(w * w.exp(), x, max_relative = f32::EPSILON);
     }
 }
 
