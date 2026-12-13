@@ -31,7 +31,7 @@ const MAX_ITERS: u8 = 255;
 /// take a look at the [`lambert_w0`](crate::lambert_w0) or [`lambert_wm1`](crate::lambert_wm1) functions instead.
 /// They can be up to two orders of magnitude faster.
 ///
-/// # Examples
+/// ## Examples
 ///
 /// Basic usage:
 ///
@@ -97,7 +97,7 @@ pub fn lambert_w(k: i32, z_re: f64, z_im: f64, error_tolerance: f64) -> (f64, f6
 /// take a look at the [`lambert_w0f`](crate::lambert_w0f) or [`lambert_wm1f`](crate::lambert_wm1f) functions instead.
 /// They can be up to two orders of magnitude faster.
 ///
-/// # Examples
+/// ## Examples
 ///
 /// Basic usage:
 ///
