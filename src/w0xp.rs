@@ -33,7 +33,7 @@ use crate::{
 ///
 /// ## Reference
 ///
-/// [^1]: Corless, R.M., Gonnet, G.H., Hare, D.E.G. *et al*. **On the LambertW function**. Adv Comput Math 5, 329–359 (1996). DOI: [10.1007/BF02124750](https://doi.org/10.1007/BF02124750).
+/// [^1]: R. M. Corless, G. H. Gonnet, D. E. G. Hare, D. J. Jeffrey and D. E. Knuth. **On the LambertW function**. Adv Comput Math 5, 329–359 (1996). DOI: [10.1007/BF02124750](https://doi.org/10.1007/BF02124750).
 pub fn lambert_w0_exp(z: f64) -> f64 {
     // `f64::MAX.ln()`, the largest z for which e^z fits in a 64-bit float.
     const MAX_Z: f64 = 709.782_712_893_384;
