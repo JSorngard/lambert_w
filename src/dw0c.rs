@@ -109,8 +109,8 @@ pub fn lambert_w0(z: f64) -> f64 {
                             // So here we use a Padé approximant.
                             // The Taylor branch is still needed because this approximant has the same problem as Fukushima's close to zero.
 
-                            let t = (sqrt(1.0 + core::f64::consts::E * z) - 1.0)
-                                / (sqrt(1.0 + core::f64::consts::E * z) + 1.0);
+                            let p = sqrt(1.0 + core::f64::consts::E * z);
+                            let t = (p - 1.0) / (p + 1.0);
                             let u = (t - 0.061_677_822_013_080_93) / 0.255_328_475_263_534_97;
 
                             t * rational_function(
