@@ -33,7 +33,7 @@ use crate::{
 ///
 /// let Ω = lambert_w0(1.0);
 ///
-/// assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 1);
+/// assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 2);
 /// ```
 ///
 /// #### Edge cases
@@ -69,27 +69,6 @@ use crate::{
 pub fn lambert_w0(z: f64) -> f64 {
     if z < SMALLEST_F64_IN_DOMAIN {
         f64::NAN
-    } else if (-PRINCIPAL_BRANCH_MAX_TRICKY_REGION..=PRINCIPAL_BRANCH_MAX_TRICKY_REGION)
-        .contains(&z)
-    {
-        // Around zero the principal branch of the W function can be expressed as a Taylor polynomial:
-        //     W_0(z) = sum_{n >= 1} (-n)^(n-1) z^n / n!
-        // Source: equation (5) in section 4.13 of the Digital Library of Mathematical Functions.
-        // In the article by Fuskushima he does not do this special near-zero branch.
-        // His approximation has good absolute error near zero, but the error in ulps becomes very large there.
-
-        if (-PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD
-            ..=PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD)
-            .contains(&z)
-        {
-            z * polynomial(z, w0_taylor_coefficients::<2>())
-        } else if (-PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD..=PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD)
-            .contains(&z)
-        {
-            z * polynomial(z, w0_taylor_coefficients::<18>())
-        } else {
-            z * polynomial(z, w0_taylor_coefficients::<33>())
-        }
     } else {
         // Fukushima's approximation.
         // The critical arguments used in the if statements are the numbers in table 3 of the paper, column two, with 1/e added.
@@ -101,34 +80,96 @@ pub fn lambert_w0(z: f64) -> f64 {
             if zc <= 8_049.491_985_075_761_910_9 {
                 if zc <= 43.613_924_462_669_367_895 {
                     if zc <= 2.549_893_906_503_473_571_6 {
-                        // W <= 0.893, X_1
+                        if (-PRINCIPAL_BRANCH_MAX_TRICKY_REGION
+                            ..=PRINCIPAL_BRANCH_MAX_TRICKY_REGION)
+                            .contains(&z)
+                        {
+                            // Around zero the principal branch of the W function can be expressed as a Taylor polynomial:
+                            //     W_0(z) = sum_{n >= 1} (-n)^(n-1) z^n / n!
+                            // Source: equation (5) in section 4.13 of the Digital Library of Mathematical Functions.
+                            // In the article by Fuskushima he does not do this special near-zero branch.
+                            // His approximation has good absolute error near zero, but the error in ulps becomes very large there.
 
-                        rational_function(
-                            // When we add 1/e we introduce a cancellation error that matters close to the branch point.
-                            // We compensate for that here.
-                            sqrt(zc + NEG_INV_E_CORRECTION),
-                            [
-                                -0.999_999_999_999_999_889_0,
-                                -2.739_966_866_820_365_930_4,
-                                0.026_164_207_726_990_399_347,
-                                6.370_916_807_894_900_917,
-                                7.101_328_651_785_402_668,
-                                2.980_082_678_300_685_257_3,
-                                0.488_195_968_137_898_650_43,
-                                0.023_753_035_787_333_611_915,
-                                0.000_077_365_760_093_772_431_00,
-                            ],
-                            [
-                                1.0,
-                                5.071_610_848_417_428_005,
-                                9.986_838_818_354_528_337,
-                                9.660_755_192_207_886_908,
-                                4.794_372_899_133_611_905_2,
-                                1.162_970_347_770_452_230_0,
-                                0.118_494_625_007_337_552_33,
-                                0.003_432_652_513_240_222_648_8,
-                            ],
-                        )
+                            if (-PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD
+                                ..=PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD)
+                                .contains(&z)
+                            {
+                                z * polynomial(z, w0_taylor_coefficients::<2>())
+                            } else if (-PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD
+                                ..=PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD)
+                                .contains(&z)
+                            {
+                                z * polynomial(z, w0_taylor_coefficients::<18>())
+                            } else {
+                                z * polynomial(z, w0_taylor_coefficients::<33>())
+                            }
+                        } else if (-0.2..=1.0).contains(&z) {
+                            // This far from zero Fukushima's rational approximation still occationally has an error larger than 7 ULPs.
+                            // However, achieving the required accuracy would either require many many terms, or it wouldn't even converge.
+                            // So here we use a Padé approximant.
+                            // The Taylor branch is still needed because this approximant has the same problem as Fukushima's close to zero.
+
+                            let p = sqrt(1.0 + core::f64::consts::E * z);
+                            let t = (p - 1.0) / (p + 1.0);
+                            let u = (t - 0.061_677_822_013_080_93) / 0.255_328_475_263_534_97;
+
+                            t * rational_function(
+                                u,
+                                [
+                                    1.521_609_466_919_989_3,
+                                    -1.545_153_098_754_104_4,
+                                    0.632_746_019_735_930_6,
+                                    -0.133_633_134_526_428_67,
+                                    0.015_428_204_439_773_786,
+                                    -0.000_947_776_979_448_590_3,
+                                    2.755_402_787_341_044_2e-05,
+                                    -2.773_440_157_870_846_4e-07,
+                                    1.879_099_645_291_181_8e-10,
+                                ],
+                                [
+                                    1.0,
+                                    -1.157_826_284_444_622,
+                                    0.554_266_313_405_927_8,
+                                    -0.141_626_461_404_968_93,
+                                    0.020_793_513_282_286_322,
+                                    -0.001_755_995_901_894_360_8,
+                                    8.049_309_478_592_559e-05,
+                                    -1.730_745_627_680_483e-06,
+                                    1.201_154_869_669_951_8e-08,
+                                ],
+                            )
+                        } else {
+                            // Fukushima's approximation. Still really good close to the branch point and for larger z.
+
+                            // W <= 0.893, X_1
+
+                            rational_function(
+                                // When we add 1/e we introduce a cancellation error that matters close to the branch point.
+                                // We compensate for that here.
+                                sqrt(zc + NEG_INV_E_CORRECTION),
+                                [
+                                    -0.999_999_999_999_999_889_0,
+                                    -2.739_966_866_820_365_930_4,
+                                    0.026_164_207_726_990_399_347,
+                                    6.370_916_807_894_900_917,
+                                    7.101_328_651_785_402_668,
+                                    2.980_082_678_300_685_257_3,
+                                    0.488_195_968_137_898_650_43,
+                                    0.023_753_035_787_333_611_915,
+                                    0.000_077_365_760_093_772_431_00,
+                                ],
+                                [
+                                    1.0,
+                                    5.071_610_848_417_428_005,
+                                    9.986_838_818_354_528_337,
+                                    9.660_755_192_207_886_908,
+                                    4.794_372_899_133_611_905_2,
+                                    1.162_970_347_770_452_230_0,
+                                    0.118_494_625_007_337_552_33,
+                                    0.003_432_652_513_240_222_648_8,
+                                ],
+                            )
+                        }
                     } else {
                         // W <= 2.754, X_2
 

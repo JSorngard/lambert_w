@@ -3,6 +3,10 @@
 This file contains the changes to the crate since version 0.1.1.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Improve the accuracy of `lambert_w0` in the range -0.2 to 1.0 where |z| > 0.15.
+
 ## [2.2.0] - 2026-12-12
 
 - Add the function `lambert_w0_exp` which returns W0(e^z) without undue overflow.
