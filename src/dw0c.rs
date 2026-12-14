@@ -69,27 +69,6 @@ use crate::{
 pub fn lambert_w0(z: f64) -> f64 {
     if z < SMALLEST_F64_IN_DOMAIN {
         f64::NAN
-    } else if (-PRINCIPAL_BRANCH_MAX_TRICKY_REGION..=PRINCIPAL_BRANCH_MAX_TRICKY_REGION)
-        .contains(&z)
-    {
-        // Around zero the principal branch of the W function can be expressed as a Taylor polynomial:
-        //     W_0(z) = sum_{n >= 1} (-n)^(n-1) z^n / n!
-        // Source: equation (5) in section 4.13 of the Digital Library of Mathematical Functions.
-        // In the article by Fuskushima he does not do this special near-zero branch.
-        // His approximation has good absolute error near zero, but the error in ulps becomes very large there.
-
-        if (-PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD
-            ..=PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD)
-            .contains(&z)
-        {
-            z * polynomial(z, w0_taylor_coefficients::<2>())
-        } else if (-PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD..=PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD)
-            .contains(&z)
-        {
-            z * polynomial(z, w0_taylor_coefficients::<18>())
-        } else {
-            z * polynomial(z, w0_taylor_coefficients::<33>())
-        }
     } else {
         // Fukushima's approximation.
         // The critical arguments used in the if statements are the numbers in table 3 of the paper, column two, with 1/e added.
@@ -101,34 +80,89 @@ pub fn lambert_w0(z: f64) -> f64 {
             if zc <= 8_049.491_985_075_761_910_9 {
                 if zc <= 43.613_924_462_669_367_895 {
                     if zc <= 2.549_893_906_503_473_571_6 {
-                        // W <= 0.893, X_1
+                        if (-PRINCIPAL_BRANCH_MAX_TRICKY_REGION
+                            ..=PRINCIPAL_BRANCH_MAX_TRICKY_REGION)
+                            .contains(&z)
+                        {
+                            // Around zero the principal branch of the W function can be expressed as a Taylor polynomial:
+                            //     W_0(z) = sum_{n >= 1} (-n)^(n-1) z^n / n!
+                            // Source: equation (5) in section 4.13 of the Digital Library of Mathematical Functions.
+                            // In the article by Fuskushima he does not do this special near-zero branch.
+                            // His approximation has good absolute error near zero, but the error in ulps becomes very large there.
 
-                        rational_function(
-                            // When we add 1/e we introduce a cancellation error that matters close to the branch point.
-                            // We compensate for that here.
-                            sqrt(zc + NEG_INV_E_CORRECTION),
-                            [
-                                -0.999_999_999_999_999_889_0,
-                                -2.739_966_866_820_365_930_4,
-                                0.026_164_207_726_990_399_347,
-                                6.370_916_807_894_900_917,
-                                7.101_328_651_785_402_668,
-                                2.980_082_678_300_685_257_3,
-                                0.488_195_968_137_898_650_43,
-                                0.023_753_035_787_333_611_915,
-                                0.000_077_365_760_093_772_431_00,
-                            ],
-                            [
-                                1.0,
-                                5.071_610_848_417_428_005,
-                                9.986_838_818_354_528_337,
-                                9.660_755_192_207_886_908,
-                                4.794_372_899_133_611_905_2,
-                                1.162_970_347_770_452_230_0,
-                                0.118_494_625_007_337_552_33,
-                                0.003_432_652_513_240_222_648_8,
-                            ],
-                        )
+                            if (-PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD
+                                ..=PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD)
+                                .contains(&z)
+                            {
+                                z * polynomial(z, w0_taylor_coefficients::<2>())
+                            } else if (-PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD
+                                ..=PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD)
+                                .contains(&z)
+                            {
+                                z * polynomial(z, w0_taylor_coefficients::<18>())
+                            } else {
+                                z * polynomial(z, w0_taylor_coefficients::<33>())
+                            }
+                        } else if (-0.2..=1.0).contains(&z) {
+                            let t = (sqrt(1.0 + core::f64::consts::E * z) - 1.0)
+                                / (sqrt(1.0 + core::f64::consts::E * z) + 1.0);
+                            let u = (t - 0.06167782201308093) / 0.25532847526353497;
+
+                            t * rational_function(
+                                u,
+                                [
+                                    1.5216094669199893,
+                                    -1.5451530987541044,
+                                    0.6327460197359306,
+                                    -0.13363313452642867,
+                                    0.015428204439773786,
+                                    -0.0009477769794485903,
+                                    2.7554027873410442e-05,
+                                    -2.7734401578708464e-07,
+                                    1.8790996452911818e-10,
+                                ],
+                                [
+                                    1.0,
+                                    -1.157826284444622,
+                                    0.5542663134059278,
+                                    -0.14162646140496893,
+                                    0.020793513282286322,
+                                    -0.0017559959018943608,
+                                    8.049309478592559e-05,
+                                    -1.730745627680483e-06,
+                                    1.2011548696699518e-08,
+                                ],
+                            )
+                        } else {
+                            // W <= 0.893, X_1
+
+                            rational_function(
+                                // When we add 1/e we introduce a cancellation error that matters close to the branch point.
+                                // We compensate for that here.
+                                sqrt(zc + NEG_INV_E_CORRECTION),
+                                [
+                                    -0.999_999_999_999_999_889_0,
+                                    -2.739_966_866_820_365_930_4,
+                                    0.026_164_207_726_990_399_347,
+                                    6.370_916_807_894_900_917,
+                                    7.101_328_651_785_402_668,
+                                    2.980_082_678_300_685_257_3,
+                                    0.488_195_968_137_898_650_43,
+                                    0.023_753_035_787_333_611_915,
+                                    0.000_077_365_760_093_772_431_00,
+                                ],
+                                [
+                                    1.0,
+                                    5.071_610_848_417_428_005,
+                                    9.986_838_818_354_528_337,
+                                    9.660_755_192_207_886_908,
+                                    4.794_372_899_133_611_905_2,
+                                    1.162_970_347_770_452_230_0,
+                                    0.118_494_625_007_337_552_33,
+                                    0.003_432_652_513_240_222_648_8,
+                                ],
+                            )
+                        }
                     } else {
                         // W <= 2.754, X_2
 
