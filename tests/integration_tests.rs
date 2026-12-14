@@ -43,6 +43,11 @@ fn test_lambert_w0() {
         4.167_039_988_177_658e-1,
         max_ulps = W_MAX_ULPS
     );
+    assert_only_ulps_eq!(
+        lambert_w0(0.26674830402149152),
+        0.21511814471670102,
+        max_ulps = W_MAX_ULPS
+    );
     assert_only_ulps_eq!(lambert_w0(1.0), OMEGA, max_ulps = W_MAX_ULPS);
     assert_only_ulps_eq!(lambert_w0(core::f64::consts::E), 1.0, max_ulps = W_MAX_ULPS);
     assert_only_ulps_eq!(
