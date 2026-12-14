@@ -71,10 +71,11 @@ assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 2);
 
 Here the answer is asserted to be within at most 2 ULPs from the closest `f64`
 to the true answer. Two ULPs lets the answer be two floating point values "off"
-the true answer. The functions `lambert_w0` and `lambert_wm1` in the example above
-guarantee at least 50 bits of accuracy, which means that the result can be
-at most 2^(53 - 50) - 1 = 7 ulps wrong. The examples in the documentation of
-this crate will accept the smallest error that passes the test.
+the true answer. The function `lambert_w0` in the example above (and `lambert_wm1`
+as well) guarantee at least 50 bits of accuracy,
+which means that the result can be at most 2^(53 - 50) - 1 = 7 ULPs off.
+The examples in the documentation of this crate will accept
+the smallest error that passes the test.
 
 Evaluate the secondary branch of the Lambert W function at -ln(2)/2:
 
