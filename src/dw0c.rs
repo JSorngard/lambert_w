@@ -104,7 +104,7 @@ pub fn lambert_w0(z: f64) -> f64 {
                                 z * polynomial(z, w0_taylor_coefficients::<33>())
                             }
                         } else if (-0.2..=1.0).contains(&z) {
-                            // This far from zero Fukushimas rational approximation still occationally has an error larger than 7 ULPs.
+                            // This far from zero Fukushima's rational approximation still occationally has an error larger than 7 ULPs.
                             // However, achieving the required accuracy would either require many many terms, or it wouldn't even converge.
                             // So here we use a Padé approximant.
                             // The Taylor branch is still needed because this approximant has the same problem as Fukushima's close to zero.
