@@ -67,11 +67,10 @@ use approx::assert_ulps_eq;
 let Ω = lambert_w0(1.0);
 
 assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 2);
-assert_ulps_eq!(Ω * f64::exp(Ω), 1.0, epsilon = 0.0, max_ulps = 6);
 ```
 
-Here the answer is asserted to be within at most 1 ulp from the closest `f64`
-to the true answer. One ulp lets the answer be one floating point value "off"
+Here the answer is asserted to be within at most 2 ULPs from the closest `f64`
+to the true answer. Two ULPs lets the answer be two floating point values "off"
 the true answer. The functions `lambert_w0` and `lambert_wm1` in the example above
 guarantee at least 50 bits of accuracy, which means that the result can be
 at most 2^(53 - 50) - 1 = 7 ulps wrong. The examples in the documentation of
