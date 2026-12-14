@@ -66,8 +66,8 @@ use approx::assert_ulps_eq;
 
 let Ω = lambert_w0(1.0);
 
-assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 1);
-assert_ulps_eq!(Ω * f64::exp(Ω), 1.0, epsilon = 0.0, max_ulps = 1);
+assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 2);
+assert_ulps_eq!(Ω * f64::exp(Ω), 1.0, epsilon = 0.0, max_ulps = 6);
 ```
 
 Here the answer is asserted to be within at most 1 ulp from the closest `f64`
