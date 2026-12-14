@@ -30,7 +30,7 @@ pub(crate) fn rational_function<T: Float, const N: usize, const D: usize>(
 /// Evaluate a polynomial at `x` using [Horner's method](https://en.wikipedia.org/wiki/Horner%27s_method).
 ///
 /// The coefficients are assumed to be sorted in ascending order by the degree of the associated x-term.
-#[inline]
+#[inline(always)]
 pub(crate) fn polynomial<T: Float, const N: usize>(x: T, coefficients: [T; N]) -> T {
     coefficients
         .iter()
