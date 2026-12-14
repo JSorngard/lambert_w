@@ -139,6 +139,8 @@ pub fn lambert_w0(z: f64) -> f64 {
                                 ],
                             )
                         } else {
+                            // Fukushima's approximation. Still really good close to the branch point and for larger z.
+
                             // W <= 0.893, X_1
 
                             rational_function(
