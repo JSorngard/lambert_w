@@ -12,10 +12,8 @@
 #![allow(clippy::excessive_precision)]
 
 use crate::{
-    generic_math::{ln, polynomial, rational_function, sqrt},
-    w0_taylor_coefficients, NEG_INV_E, NEG_INV_E_CORRECTION,
-    PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD, PRINCIPAL_BRANCH_MAX_TRICKY_REGION,
-    PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD, SMALLEST_F64_IN_DOMAIN,
+    generic_math::{ln, rational_function, sqrt},
+    MAX_TRICKY_Z, MIN_TRICKY_Z, NEG_INV_E, NEG_INV_E_CORRECTION, SMALLEST_F64_IN_DOMAIN,
 };
 
 /// The principal branch of the Lambert W function computed to 50 bits of accuracy on 64-bit floats with a method based on Fukushima's[^1].
@@ -33,7 +31,7 @@ use crate::{
 ///
 /// let Ω = lambert_w0(1.0);
 ///
-/// assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 2);
+/// assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 1);
 /// ```
 ///
 /// #### Edge cases
@@ -80,64 +78,37 @@ pub fn lambert_w0(z: f64) -> f64 {
             if zc <= 8_049.491_985_075_761_910_9 {
                 if zc <= 43.613_924_462_669_367_895 {
                     if zc <= 2.549_893_906_503_473_571_6 {
-                        if (-PRINCIPAL_BRANCH_MAX_TRICKY_REGION
-                            ..=PRINCIPAL_BRANCH_MAX_TRICKY_REGION)
-                            .contains(&z)
-                        {
-                            // Around zero the principal branch of the W function can be expressed as a Taylor polynomial:
-                            //     W_0(z) = sum_{n >= 1} (-n)^(n-1) z^n / n!
-                            // Source: equation (5) in section 4.13 of the Digital Library of Mathematical Functions.
-                            // In the article by Fuskushima he does not do this special near-zero branch.
-                            // His approximation has good absolute error near zero, but the error in ulps becomes very large there.
-
-                            if (-PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD
-                                ..=PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD)
-                                .contains(&z)
-                            {
-                                z * polynomial(z, w0_taylor_coefficients::<2>())
-                            } else if (-PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD
-                                ..=PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD)
-                                .contains(&z)
-                            {
-                                z * polynomial(z, w0_taylor_coefficients::<18>())
-                            } else {
-                                z * polynomial(z, w0_taylor_coefficients::<33>())
-                            }
-                        } else if (-0.2..=1.0).contains(&z) {
-                            // This far from zero Fukushima's rational approximation still occationally has an error larger than 7 ULPs.
-                            // However, achieving the required accuracy would either require many many terms, or it wouldn't even converge.
-                            // So here we use a Padé approximant.
-                            // The Taylor branch is still needed because this approximant has the same problem as Fukushima's close to zero.
-
-                            let p = sqrt(1.0 + core::f64::consts::E * z);
-                            let t = (p - 1.0) / (p + 1.0);
-                            let u = (t - 0.061_677_822_013_080_93) / 0.255_328_475_263_534_97;
-
-                            t * rational_function(
-                                u,
-                                [
-                                    1.521_609_466_919_989_3,
-                                    -1.545_153_098_754_104_4,
-                                    0.632_746_019_735_930_6,
-                                    -0.133_633_134_526_428_67,
-                                    0.015_428_204_439_773_786,
-                                    -0.000_947_776_979_448_590_3,
-                                    2.755_402_787_341_044_2e-05,
-                                    -2.773_440_157_870_846_4e-07,
-                                    1.879_099_645_291_181_8e-10,
-                                ],
-                                [
-                                    1.0,
-                                    -1.157_826_284_444_622,
-                                    0.554_266_313_405_927_8,
-                                    -0.141_626_461_404_968_93,
-                                    0.020_793_513_282_286_322,
-                                    -0.001_755_995_901_894_360_8,
-                                    8.049_309_478_592_559e-05,
-                                    -1.730_745_627_680_483e-06,
-                                    1.201_154_869_669_951_8e-08,
-                                ],
-                            )
+                        if (MIN_TRICKY_Z..MAX_TRICKY_Z).contains(&z) {
+                            let t = z + 0.25;
+                            z - z
+                                * z
+                                * rational_function(
+                                    t,
+                                    [
+                                        1.718_447_298_864_747_2,
+                                        39.551_299_721_144_42,
+                                        351.223_084_353_991_9,
+                                        1_534.521_516_918_666_5,
+                                        3_506.097_381_107_770_6,
+                                        4_145.981_711_245_337,
+                                        2_377.151_292_645_373,
+                                        572.754_626_126_546,
+                                        41.165_347_280_612_95,
+                                        0.016_660_251_548_012_76,
+                                    ],
+                                    [
+                                        1.0,
+                                        26.418_949_968_323_55,
+                                        278.621_026_941_368_03,
+                                        1_511.969_125_993_633_5,
+                                        4_554.288_006_989_426,
+                                        7_699.679_719_111_796,
+                                        7_088.853_914_723_35,
+                                        3_301.365_779_352_649,
+                                        671.691_218_354_095_6,
+                                        42.299_986_554_926_555,
+                                    ],
+                                )
                         } else {
                             // Fukushima's approximation. Still really good close to the branch point and for larger z.
 
