@@ -79,6 +79,10 @@ pub fn lambert_w0(z: f64) -> f64 {
                 if zc <= 43.613_924_462_669_367_895 {
                     if zc <= 2.549_893_906_503_473_571_6 {
                         if (MIN_TRICKY_Z..MAX_TRICKY_Z).contains(&z) {
+                            // In this region Fukushima's approximation suffers from cancellation error
+                            // and occationally has an error larger than 7 ULPs.
+                            // So here we write W_0(z) = z - z^2*R(z) and approximate R(z) as a minimax rational function in the variable t = z + 1/4.
+
                             let t = z + 0.25;
                             z - z
                                 * z
