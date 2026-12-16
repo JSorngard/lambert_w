@@ -17,8 +17,9 @@ const MAX_TRICKY_Z: f32 = crate::MAX_TRICKY_Z as f32;
 
 /// The principal branch of the Lambert W function, computed on 32-bit floats with a method based on Fukushima's[^1].
 ///
-/// The implementation follows the description in Fukushima's paper[^1] except around zero, where the function is implemented in terms of it's Taylor polynomial[^2],
-/// and close to the branch point where the value of z + 1/e is corrected by adding back the distance between the floating point representation and the true value of 1/e to reduce cancellation error, as done in FLINT[^3].
+/// The implementation follows the description in Fukushima's paper[^1] except around zero,
+/// where the function is expanded as W0(z) = z - z^2*R(z) and we approximate R as a minimax rational function instead,
+/// and close to the branch point where the value of z + 1/e is corrected by adding back the distance between the floating point representation and the true value of 1/e to reduce cancellation error, as done in FLINT[^2].
 ///
 /// Uses the same approximation as [`sp_lambert_w0`](crate::sp_lambert_w0), but computes it with 32-bit floats,
 /// which results in reduced accuracy.
@@ -64,9 +65,7 @@ const MAX_TRICKY_Z: f32 = crate::MAX_TRICKY_Z as f32;
 /// [^1]: Toshio Fukushima. **Precise and fast computation of Lambert W function by piecewise minimax rational function approximation with variable transformation**.
 /// DOI: [10.13140/RG.2.2.30264.37128](https://doi.org/10.13140/RG.2.2.30264.37128). November 2020.
 ///
-/// [^2]: Equation (5) in section 4.13 of the Digital Library of Math Functions by NIST, [DLMF 4.13.5](https://dlmf.nist.gov/4.13.E5), release 1.2.8 of 2026-09-15.
-///
-/// [^3]: The FLINT team, ["d_lambertw (double_extras.h)"](https://flintlib.org/doc/double_extras/d_lambertw.html), FLINT: Fast Library for Number Theory, documentation, version 3.7.0-dev, 2026 (generated 2026-10-20, url visited 2026-11-01).
+/// [^2]: The FLINT team, ["d_lambertw (double_extras.h)"](https://flintlib.org/doc/double_extras/d_lambertw.html), FLINT: Fast Library for Number Theory, documentation, version 3.7.0-dev, 2026 (generated 2026-10-20, url visited 2026-11-01).
 #[must_use = "this is a pure function that only returns a value and has no side effects"]
 pub fn lambert_w0f(z: f32) -> f32 {
     if z < SMALLEST_F32_IN_DOMAIN {
