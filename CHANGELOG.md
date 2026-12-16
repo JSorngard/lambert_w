@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-- Improve the accuracy of `lambert_w0` in the range -0.2 to 1.0 where |z| > 0.15.
+- Improve the accuracy of `lambert_w0` in the range -0.2 to 1.0.
 
 ## [2.2.0] - 2026-12-12
 
