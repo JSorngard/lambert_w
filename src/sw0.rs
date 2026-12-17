@@ -12,16 +12,15 @@
 #![allow(clippy::excessive_precision)]
 
 use crate::{
-    generic_math::{ln, polynomial, rational_function, sqrt},
-    w0_taylor_coefficients, NEG_INV_E, NEG_INV_E_CORRECTION,
-    PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD, PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD,
-    SMALLEST_F64_IN_DOMAIN,
+    generic_math::{ln, rational_function, sqrt},
+    MAX_TRICKY_Z, MIN_TRICKY_Z, NEG_INV_E, NEG_INV_E_CORRECTION, SMALLEST_F64_IN_DOMAIN,
 };
 
 /// The principal branch of the Lambert W function computed to 24 bits of accuracy on 64-bit floats with a method based on Fukushima's[^1].
 ///
-/// The implementation follows the description in Fukushima's paper[^1] except around zero, where the function is implemented in terms of it's Taylor polynomial[^2],
-/// and close to the branch point where the value of z + 1/e is corrected by adding back the distance between [`NEG_INV_E`] and the true value of -1/e to reduce cancellation error, as done in FLINT[^3].
+/// The implementation follows the description in Fukushima's paper[^1] except around zero,
+/// where the function is expanded as W0(z) = z - z^2*R(z) and we approximate R as a minimax rational function instead,
+/// and close to the branch point where the value of z + 1/e is corrected by adding back the distance between [`NEG_INV_E`] and the true value of -1/e to reduce cancellation error, as done in FLINT[^2].
 ///
 /// # Examples
 ///
@@ -62,33 +61,11 @@ use crate::{
 /// [^1]: Toshio Fukushima. **Precise and fast computation of Lambert W function by piecewise minimax rational function approximation with variable transformation**.
 /// DOI: [10.13140/RG.2.2.30264.37128](https://doi.org/10.13140/RG.2.2.30264.37128). November 2020.
 ///
-/// [^2]: Equation (5) in section 4.13 of the Digital Library of Math Functions by NIST, [DLMF 4.13.5](https://dlmf.nist.gov/4.13.E5), release 1.2.8 of 2026-09-15.
-///
-/// [^3]: The FLINT team, ["d_lambertw (double_extras.h)"](https://flintlib.org/doc/double_extras/d_lambertw.html), FLINT: Fast Library for Number Theory, documentation, version 3.7.0-dev, 2026 (generated 2026-10-20, url visited 2026-11-01).
+/// [^2]: The FLINT team, ["d_lambertw (double_extras.h)"](https://flintlib.org/doc/double_extras/d_lambertw.html), FLINT: Fast Library for Number Theory, documentation, version 3.7.0-dev, 2026 (generated 2026-10-20, url visited 2026-11-01).
 #[must_use = "this is a pure function that only returns a value and has no side effects"]
 pub fn sp_lambert_w0(z: f64) -> f64 {
     if z < SMALLEST_F64_IN_DOMAIN {
         f64::NAN
-    } else if (-PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD..=PRINCIPAL_BRANCH_NEAR_ZERO_THRESHOLD)
-        .contains(&z)
-    {
-        // Around zero the principal branch of the W function can be expressed as a Taylor polynomial:
-        //     W_0(z) = sum_{n >= 1} (-n)^(n-1) z^n / n!
-        // Source: equation (5) in section 4.13 of the Digital Library of Mathematical Functions.
-        // In the article by Fuskushima he does not do this special near-zero branch.
-        // His approximation has good absolute error near zero, but the error in ulps becomes very large there.
-
-        if (-PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD
-            ..=PRINCIPAL_BRANCH_APPROXIMATELY_ZERO_THRESHOLD)
-            .contains(&z)
-        {
-            // The first two terms of the Taylor polynomial in the branch below.
-            // All that's needed this close to zero.
-
-            z * polynomial(z, w0_taylor_coefficients::<2>())
-        } else {
-            z * polynomial(z, w0_taylor_coefficients::<8>())
-        }
     } else {
         // Fukushima's approximation.
         // The critical arguments used in the if statements are related to the numbers in table 3 of the paper, column one.
@@ -99,26 +76,62 @@ pub fn sp_lambert_w0(z: f64) -> f64 {
             if z <= 4_705.918_954_265_969_037_7 {
                 if z <= 30.539_142_109_510_895_244 {
                     if z <= 2.008_217_811_584_472_656_3 {
-                        // W <= 0.854, X_1
+                        if (MIN_TRICKY_Z..MAX_TRICKY_Z).contains(&z) {
+                            // In this region Fukushima's approximation suffers from cancellation error
+                            // and occationally has an error larger than 7 ULPs.
+                            // So here we write W_0(z) = z - z^2*R(z) and approximate R(z) as a minimax rational function in the variable t = z + 1/4.
+                            let t = z + 0.25;
+                            z - z
+                                * z
+                                * rational_function(
+                                    t,
+                                    [
+                                        1.718_447_298_864_747_2,
+                                        39.551_299_721_144_42,
+                                        351.223_084_353_991_9,
+                                        1_534.521_516_918_666_5,
+                                        3_506.097_381_107_770_6,
+                                        4_145.981_711_245_337,
+                                        2_377.151_292_645_373,
+                                        572.754_626_126_546,
+                                        41.165_347_280_612_95,
+                                        0.016_660_251_548_012_76,
+                                    ],
+                                    [
+                                        1.0,
+                                        26.418_949_968_323_55,
+                                        278.621_026_941_368_03,
+                                        1_511.969_125_993_633_5,
+                                        4_554.288_006_989_426,
+                                        7_699.679_719_111_796,
+                                        7_088.853_914_723_35,
+                                        3_301.365_779_352_649,
+                                        671.691_218_354_095_6,
+                                        42.299_986_554_926_555,
+                                    ],
+                                )
+                        } else {
+                            // W <= 0.854, X_1
 
-                        rational_function(
-                            // When we add 1/e we introduce a cancellation error that matters close to the branch point.
-                            // We compensate for that here.
-                            sqrt((z - NEG_INV_E) + NEG_INV_E_CORRECTION),
-                            [
-                                -0.999_999_940_395_401_883_3,
-                                0.055_730_052_161_777_802_73,
-                                2.126_973_249_105_317_442_1,
-                                0.813_511_236_783_528_788_0,
-                                0.016_324_880_146_070_158_165,
-                            ],
-                            [
-                                1.0,
-                                2.275_906_559_863_465_118_2,
-                                1.367_597_013_868_904_082_9,
-                                0.186_158_234_528_316_218_70,
-                            ],
-                        )
+                            rational_function(
+                                // When we add 1/e we introduce a cancellation error that matters close to the branch point.
+                                // We compensate for that here.
+                                sqrt((z - NEG_INV_E) + NEG_INV_E_CORRECTION),
+                                [
+                                    -0.999_999_940_395_401_883_3,
+                                    0.055_730_052_161_777_802_73,
+                                    2.126_973_249_105_317_442_1,
+                                    0.813_511_236_783_528_788_0,
+                                    0.016_324_880_146_070_158_165,
+                                ],
+                                [
+                                    1.0,
+                                    2.275_906_559_863_465_118_2,
+                                    1.367_597_013_868_904_082_9,
+                                    0.186_158_234_528_316_218_70,
+                                ],
+                            )
+                        }
                     } else {
                         // W <= 2.502, X_2
 
