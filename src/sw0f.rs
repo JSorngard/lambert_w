@@ -81,7 +81,7 @@ pub fn lambert_w0f(z: f32) -> f32 {
                     if z <= 2.008_217_8 {
                         if (MIN_TRICKY_Z..MAX_TRICKY_Z).contains(&z) {
                             // In this region Fukushima's approximation suffers from cancellation error
-                            // and occationally has an error larger than 7 ULPs.
+                            // and occationally has a large error.
                             // So here we write W_0(z) = z - z^2*R(z) and approximate R(z) as a minimax rational function in the variable t = z + 1/4.
                             let t = z + 0.25;
                             z - z
@@ -89,28 +89,18 @@ pub fn lambert_w0f(z: f32) -> f32 {
                                 * rational_function(
                                     t,
                                     [
-                                        1.718_447_3,
-                                        39.551_3,
-                                        351.223_08,
-                                        1_534.521_5,
-                                        3_506.097_4,
-                                        4_145.982,
-                                        2_377.151_4,
-                                        572.754_64,
-                                        41.165_348,
-                                        0.016_660_25,
+                                        1.718_431_807_602_263_3,
+                                        14.683_979_165_065_137,
+                                        30.082_201_992_793_703,
+                                        13.112_002_733_327_284,
+                                        0.069_939_277_309_082_68,
                                     ],
                                     [
                                         1.0,
-                                        26.418_95,
-                                        278.621_03,
-                                        1_511.969_1,
-                                        4_554.288,
-                                        7_699.679_7,
-                                        7_088.854,
-                                        3_301.365_7,
-                                        671.691_2,
-                                        42.299_988,
+                                        11.947_523_010_417_202,
+                                        42.511_724_198_044_58,
+                                        49.551_149_838_475_11,
+                                        14.492_760_769_560_832,
                                     ],
                                 )
                         } else {
