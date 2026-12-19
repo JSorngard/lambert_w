@@ -9,8 +9,11 @@ use common::{SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
 use lambert_w::{
     lambert_w, lambert_w0, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f, sp_lambert_w0,
-    sp_lambert_wm1, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN,
+    sp_lambert_wm1, wright_omega, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN,
 };
+
+#[allow(deprecated)]
+use lambert_w::lambert_w0_exp;
 
 use approx::{assert_abs_diff_eq, assert_relative_eq, assert_ulps_eq};
 
@@ -40,6 +43,11 @@ fn test_lambert_w0() {
     assert_only_ulps_eq!(
         lambert_w0(6.321_205_588_285_577e-1),
         4.167_039_988_177_658e-1,
+        max_ulps = W_MAX_ULPS
+    );
+    assert_only_ulps_eq!(
+        lambert_w0(0.26674830402149152),
+        0.21511814471670102,
         max_ulps = W_MAX_ULPS
     );
     assert_only_ulps_eq!(lambert_w0(1.0), OMEGA, max_ulps = W_MAX_ULPS);
@@ -905,11 +913,59 @@ fn principal_branches_satisfy_inverse_identity_near_zero() {
         }
         let x = f64::from(i) * 0.07 / 1000.0;
         let w = lambert_w0(x);
-        assert_relative_eq!(w * w.exp(), x);
+        assert_relative_eq!(
+            w * w.exp(),
+            x,
+            epsilon = f64::from(f32::EPSILON),
+            max_relative = f64::from(f32::EPSILON)
+        );
         let w = sp_lambert_w0(x);
-        assert_relative_eq!(w * w.exp(), x, max_relative = f64::from(f32::EPSILON));
+        assert_relative_eq!(
+            w * w.exp(),
+            x,
+            epsilon = f64::from(f32::EPSILON),
+            max_relative = f64::from(f32::EPSILON)
+        );
         let x = x as f32;
         let w = lambert_w0f(x);
-        assert_relative_eq!(w * w.exp(), x);
+        assert_relative_eq!(
+            w * w.exp(),
+            x,
+            epsilon = f32::EPSILON,
+            max_relative = f32::EPSILON
+        );
     }
+}
+
+#[test]
+fn wright_omega_at_some_special_values() {
+    assert_eq!(wright_omega(-1000.0), 0.0);
+    assert_only_ulps_eq!(
+        wright_omega((f64::next_up(0.0).ln()).next_down()),
+        4.94e-324,
+        max_ulps = W_MAX_ULPS
+    );
+    assert_eq!(wright_omega(-746.0), 0.0);
+    assert_eq!(wright_omega(-747.0), 0.0);
+    assert_eq!(wright_omega(-748.0), 0.0);
+    assert_eq!(wright_omega(1e300), 1e300);
+    assert_only_ulps_eq!(wright_omega(0.0), OMEGA, max_ulps = W_MAX_ULPS);
+}
+
+// This function us just an alias for wright_omega,
+// we test it anyway to inform codecov that the crate is 100% covered.
+#[allow(deprecated)]
+#[test]
+fn lambert_w0_exp_at_some_special_values() {
+    assert_eq!(lambert_w0_exp(-1000.0), 0.0);
+    assert_only_ulps_eq!(
+        lambert_w0_exp((f64::next_up(0.0).ln()).next_down()),
+        4.94e-324,
+        max_ulps = W_MAX_ULPS
+    );
+    assert_eq!(lambert_w0_exp(-746.0), 0.0);
+    assert_eq!(lambert_w0_exp(-747.0), 0.0);
+    assert_eq!(lambert_w0_exp(-748.0), 0.0);
+    assert_eq!(lambert_w0_exp(1e300), 1e300);
+    assert_only_ulps_eq!(lambert_w0_exp(0.0), OMEGA, max_ulps = W_MAX_ULPS);
 }

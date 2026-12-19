@@ -7,6 +7,18 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Update transitive dev-dependencies.
 
+## [2.3.0] - 2026-12-19
+
+- Improve the accuracy and speed of the principal branch in the range
+ -0.2 < z < 1.0.
+- Change the name of `lambert_w0_exp` to `wright_omega`,
+ but leave the old name as a deprecated and hidden alias.
+- Speed up the Wright omega function by using Fukushima's method.
+
+## [2.2.0] - 2026-12-12
+
+- Add the function `lambert_w0_exp` which returns W0(e^z) without undue overflow.
+
 ## [2.1.14] - 2026-12-07
 
 - Documentation improvements.

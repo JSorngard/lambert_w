@@ -7,16 +7,16 @@ mod common;
 mod test_data;
 
 use lambert_w::{
-    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1,
+    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1, wright_omega,
 };
 use test_data::{
     SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS,
     W0_NEAR_ZERO_ANSWERS, W0_RANDOM_ANSWERS, WM1F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS,
+    WRIGHT_OMEGA_RANDOM_ANSWERS,
 };
 
-use common::{ulp_err32, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
+use common::{ulp_err32, ulp_err64, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
-use crate::common::ulp_err64;
 use approx::assert_ulps_eq;
 
 #[test]
@@ -108,7 +108,7 @@ fn test_lambert_w0f_at_random_values() {
 #[test]
 fn test_lambert_wm1_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in WM1_RANDOM_ANSWERS {
+    for (x, expected) in Box::new(WM1_RANDOM_ANSWERS) {
         let actual = lambert_wm1(x);
         let wm1_err = ulp_err64(actual, expected);
         if wm1_err > max_err {
@@ -123,7 +123,7 @@ fn test_lambert_wm1_at_random_values() {
 #[test]
 fn test_sp_lambert_wm1_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in SP_WM1_RANDOM_ANSWERS {
+    for (x, expected) in Box::new(SP_WM1_RANDOM_ANSWERS) {
         let actual = sp_lambert_wm1(x);
         let sp_wm1_err = ulp_err64(actual, expected);
         if sp_wm1_err > max_err {
@@ -138,7 +138,7 @@ fn test_sp_lambert_wm1_at_random_values() {
 #[test]
 fn test_lambert_wm1f_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in WM1F_RANDOM_ANSWERS {
+    for (x, expected) in Box::new(WM1F_RANDOM_ANSWERS) {
         let actual = lambert_wm1f(x);
         let wm1f_err = ulp_err32(actual, expected);
         if wm1f_err > max_err {
@@ -148,4 +148,19 @@ fn test_lambert_wm1f_at_random_values() {
         assert_only_ulps_eq!(lambert_wm1f(x), expected, max_ulps = WF_MAX_ULPS);
     }
     println!("max ulps error in wm1f at random values: {max_err}");
+}
+
+#[test]
+fn test_wright_omega_at_random_values() {
+    let mut max_err = 0.0;
+    for (x, expected) in Box::new(WRIGHT_OMEGA_RANDOM_ANSWERS) {
+        let actual = wright_omega(x);
+        let w0exp_err = ulp_err64(actual, expected);
+        if w0exp_err > max_err {
+            max_err = w0exp_err;
+        }
+        // println!("{w0exp_err} ulps error in wright_omega at {x}");
+        assert_only_ulps_eq!(actual, expected, max_ulps = W_MAX_ULPS);
+    }
+    println!("max ulps error in wright_omega at random values: {max_err}");
 }

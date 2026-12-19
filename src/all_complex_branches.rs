@@ -31,9 +31,9 @@ const MAX_ITERS: u8 = 255;
 /// take a look at the [`lambert_w0`](crate::lambert_w0) or [`lambert_wm1`](crate::lambert_wm1) functions instead.
 /// They can be up to two orders of magnitude faster.
 ///
-/// # Examples
+/// ## Examples
 ///
-/// Basic usage:
+/// #### Basic usage
 ///
 /// ```
 /// use lambert_w::lambert_w;
@@ -43,6 +43,8 @@ const MAX_ITERS: u8 = 255;
 ///
 /// assert_eq!(w, (-1.6869138779375397, 11.962631435322813));
 /// ```
+///
+/// #### Edge cases
 ///
 /// Returns [`NAN`](f64::NAN)s if any of the components of `z` are infinite:
 ///
@@ -97,9 +99,9 @@ pub fn lambert_w(k: i32, z_re: f64, z_im: f64, error_tolerance: f64) -> (f64, f6
 /// take a look at the [`lambert_w0f`](crate::lambert_w0f) or [`lambert_wm1f`](crate::lambert_wm1f) functions instead.
 /// They can be up to two orders of magnitude faster.
 ///
-/// # Examples
+/// ## Examples
 ///
-/// Basic usage:
+/// #### Basic usage
 ///
 /// ```
 /// use lambert_w::lambert_wf;
@@ -109,6 +111,8 @@ pub fn lambert_w(k: i32, z_re: f64, z_im: f64, error_tolerance: f64) -> (f64, f6
 ///
 /// assert_eq!(w, (-1.6869138, 11.962631));
 /// ```
+///
+/// #### Edge cases
 ///
 /// Returns [`NAN`](f32::NAN)s if any of the components of `z` are infinite:
 ///

@@ -13,7 +13,7 @@ use criterion::{
 };
 use lambert_w::{
     lambert_w, lambert_w0, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f, sp_lambert_w0,
-    sp_lambert_wm1, NEG_INV_E,
+    sp_lambert_wm1, wright_omega, NEG_INV_E,
 };
 use rand::{
     distr::uniform::{SampleRange, SampleUniform},
@@ -176,6 +176,16 @@ fn random_benches(c: &mut Criterion) {
     );
 
     drop(group);
+
+    let mut group = c.benchmark_group("wright_omega");
+
+    bench_on_vec_of_random_values_in_range(
+        &mut group,
+        "wright omega",
+        wright_omega,
+        -800.0..f64::from(u32::MAX),
+        &mut rng,
+    );
 }
 
 criterion_group!(benches, random_benches);
