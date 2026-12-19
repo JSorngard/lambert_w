@@ -344,12 +344,12 @@ pub fn wright_omega(x: f64) -> f64 {
                     }
                 } else {
                     if x < 5.764607523034236e+17 {
-                        // Värdet i if-satsen ovan beräknades med binärsökning med `mpmath` i python.
-                        // Två termer i den asymptotiska lösningen.
+                        // The value in this if branch was obtained with a binary seach with `mpmath` in python.
+                        // Two terms in the asymptotic form of W_0(e^x).
                         x - ln(x)
                     } else {
-                        // x är så stor att skilnaden mellan x och omega(x) är mindre än vad som går att se i flyttalsrepresentationen.
-                        // x kan också vara NaN, men då vill vi ge NaN, så denna gren är ändå rätt.
+                        // x is so large that the difference between x and ω(x) is less than what can be seen in the floating point representation.
+                        // x can also be NAN, but then we want to return NAN, so this branch is correct then too.
                         x
                     }
                 }
