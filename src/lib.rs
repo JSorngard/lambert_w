@@ -30,6 +30,7 @@ extern crate std;
 compile_error!("at least one of the `std` or `libm` features must be enabled");
 
 mod all_complex_branches;
+mod domega;
 mod dw0c;
 mod dwm1c;
 mod generic_math;
@@ -42,6 +43,7 @@ mod unit_tests;
 mod w0xp;
 
 pub use all_complex_branches::{lambert_w, lambert_wf};
+pub use domega::wright_omega;
 pub use dw0c::lambert_w0;
 pub use dwm1c::lambert_wm1;
 pub use sw0::sp_lambert_w0;
