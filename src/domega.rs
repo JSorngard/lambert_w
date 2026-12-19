@@ -1,3 +1,5 @@
+#![allow(clippy::excessive_precision)]
+
 use crate::generic_math::{exp, ln, rational_function};
 
 /// The [Wright ω-function](https://en.wikipedia.org/wiki/Wright_Omega_Function), the inverse of x = ln(ω) + ω, computed to 50 bits of accuracy on 64-bit floats with Fukushima's method [^1].
