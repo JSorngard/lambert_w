@@ -3,7 +3,7 @@
 This file contains the changes to the crate since version 0.1.1.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.3.0] - 2026-12-19
 
 - Improve the accuracy and speed of the principal branch in the range
  -0.2 < z < 1.0.
