@@ -3,9 +3,9 @@ use crate::generic_math::{exp, ln, rational_function};
 /// The [Wright ω-function](https://en.wikipedia.org/wiki/Wright_Omega_Function), the inverse of x = ln(ω) + ω, computed to 50 bits of accuracy on 64-bit floats with Fukushima's method [^1].
 ///
 /// Also useful when you want to compute W_0(e^x) for values where e^x would overflow, since ω(x) = W_0(e^x) for all real x.
-/// 
+///
 /// ## Example
-/// 
+///
 /// ```
 /// use lambert_w::wright_omega;
 /// use approx::assert_ulps_eq;
@@ -15,10 +15,10 @@ use crate::generic_math::{exp, ln, rational_function};
 ///
 /// assert_ulps_eq!(ω, 993.09916947238910, epsilon = 0.0, max_ulps = 1);
 /// ```
-/// 
+///
 /// ## Reference
-/// 
-/// [^1]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020, 
+///
+/// [^1]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020,
 pub fn wright_omega(x: f64) -> f64 {
     if x < 0.0 {
         if x < -747.0 {
