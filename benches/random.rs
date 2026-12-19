@@ -12,8 +12,8 @@ use criterion::{
     criterion_group, criterion_main, measurement::WallTime, BenchmarkGroup, Criterion,
 };
 use lambert_w::{
-    lambert_w, lambert_w0, lambert_w0_exp, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f,
-    sp_lambert_w0, sp_lambert_wm1, NEG_INV_E,
+    lambert_w, lambert_w0, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f, sp_lambert_w0,
+    sp_lambert_wm1, wright_omega, NEG_INV_E,
 };
 use rand::{
     distr::uniform::{SampleRange, SampleUniform},
@@ -177,29 +177,13 @@ fn random_benches(c: &mut Criterion) {
 
     drop(group);
 
-    let mut group = c.benchmark_group("W0(e^z)");
+    let mut group = c.benchmark_group("wright_omega");
 
     bench_on_vec_of_random_values_in_range(
         &mut group,
-        "large inputs",
-        lambert_w0_exp,
-        1e6..=1e17,
-        &mut rng,
-    );
-
-    bench_on_vec_of_random_values_in_range(
-        &mut group,
-        "small inputs",
-        lambert_w0_exp,
-        710.0..=1000.0,
-        &mut rng,
-    );
-
-    bench_on_vec_of_random_values_in_range(
-        &mut group,
-        "delegation range",
-        lambert_w0_exp,
-        -740.0..=709.0,
+        "wright omega",
+        wright_omega,
+        -800.0..f64::from(u32::MAX),
         &mut rng,
     );
 }
