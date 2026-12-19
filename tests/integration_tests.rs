@@ -12,6 +12,9 @@ use lambert_w::{
     sp_lambert_wm1, wright_omega, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN,
 };
 
+#[allow(deprecated)]
+use lambert_w::lambert_w0_exp;
+
 use approx::{assert_abs_diff_eq, assert_relative_eq, assert_ulps_eq};
 
 use rand::{distr::Uniform, rngs::SmallRng, RngExt, SeedableRng};
@@ -947,4 +950,23 @@ fn wright_omega_at_some_special_values() {
     assert_eq!(wright_omega(-748.0), 0.0);
     assert_eq!(wright_omega(1e300), 1e300);
     assert_only_ulps_eq!(wright_omega(0.0), OMEGA, max_ulps = W_MAX_ULPS);
+}
+
+
+// This function us just an alias for wright_omega,
+// we test it anyway to inform codecov that the crate is 100% covered.
+#[allow(deprecated)]
+#[test]
+fn lambert_w0_exp_at_some_special_values() {
+    assert_eq!(lambert_w0_exp(-1000.0), 0.0);
+    assert_only_ulps_eq!(
+        lambert_w0_exp((f64::next_up(0.0).ln()).next_down()),
+        4.94e-324,
+        max_ulps = W_MAX_ULPS
+    );
+    assert_eq!(lambert_w0_exp(-746.0), 0.0);
+    assert_eq!(lambert_w0_exp(-747.0), 0.0);
+    assert_eq!(lambert_w0_exp(-748.0), 0.0);
+    assert_eq!(lambert_w0_exp(1e300), 1e300);
+    assert_only_ulps_eq!(lambert_w0_exp(0.0), OMEGA, max_ulps = W_MAX_ULPS);
 }
