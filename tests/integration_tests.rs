@@ -952,7 +952,6 @@ fn wright_omega_at_some_special_values() {
     assert_only_ulps_eq!(wright_omega(0.0), OMEGA, max_ulps = W_MAX_ULPS);
 }
 
-
 // This function us just an alias for wright_omega,
 // we test it anyway to inform codecov that the crate is 100% covered.
 #[allow(deprecated)]
