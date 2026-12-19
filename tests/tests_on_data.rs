@@ -7,8 +7,7 @@ mod common;
 mod test_data;
 
 use lambert_w::{
-    lambert_w0, lambert_w0_exp, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0,
-    sp_lambert_wm1,
+    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1, wright_omega,
 };
 use test_data::{
     SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS,
@@ -152,10 +151,10 @@ fn test_lambert_wm1f_at_random_values() {
 }
 
 #[test]
-fn test_lambert_w0_exp_at_random_values() {
+fn test_wright_omega_at_random_values() {
     let mut max_err = 0.0;
     for (x, expected) in Box::new(W0EXP_RANDOM_ANSWERS) {
-        let actual = lambert_w0_exp(x);
+        let actual = wright_omega(x);
         let w0exp_err = ulp_err64(actual, expected);
         if w0exp_err > max_err {
             max_err = w0exp_err;
