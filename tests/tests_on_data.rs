@@ -12,11 +12,11 @@ use lambert_w::{
 use test_data::{
     SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS,
     W0_NEAR_ZERO_ANSWERS, W0_RANDOM_ANSWERS, WM1F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS,
+    WRIGHT_OMEGA_RANDOM_ANSWERS,
 };
 
-use common::{ulp_err32, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
+use common::{ulp_err32, ulp_err64, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
-use crate::{common::ulp_err64, test_data::W0EXP_RANDOM_ANSWERS};
 use approx::assert_ulps_eq;
 
 #[test]
@@ -153,14 +153,14 @@ fn test_lambert_wm1f_at_random_values() {
 #[test]
 fn test_wright_omega_at_random_values() {
     let mut max_err = 0.0;
-    for (x, expected) in Box::new(W0EXP_RANDOM_ANSWERS) {
+    for (x, expected) in Box::new(WRIGHT_OMEGA_RANDOM_ANSWERS) {
         let actual = wright_omega(x);
         let w0exp_err = ulp_err64(actual, expected);
         if w0exp_err > max_err {
             max_err = w0exp_err;
         }
-        // println!("{w0exp_err} ulps error in w0(e^x) at {x}");
+        // println!("{w0exp_err} ulps error in wright_omega at {x}");
         assert_only_ulps_eq!(actual, expected, max_ulps = W_MAX_ULPS);
     }
-    println!("max ulps error in w0exp at random values: {max_err}");
+    println!("max ulps error in wright_omega at random values: {max_err}");
 }
