@@ -43,7 +43,6 @@ def print_test_cases(critical_z_values: list[float], cast, next_down, next_up, n
         z_values += [cast(lower_value), cast(next_up(cast(lower_value))), cast(next_down(cast(upper_value)))]
         z_values += sorted(list(map(cast, (np.random.rand(NUM_RANDOM_VALUES_PER_SECTION)*(upper_value - lower_value) + lower_value).tolist())))
     z_set = sorted({z for z in z_values if z != math.inf and not np.isnan(z)})
-    output.write("/// z-values and the corresponding values of W0(z) evaluated with mpmath in python.\n")
     output.write(f"pub const {name}: [({rust_type}, {rust_type}); {len(z_set)}] = [\n")
     for x in z_set:
         with mp.workdps(100):
@@ -165,16 +164,22 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
 
 
     critical_z_values = [
-        -744.440_071_921_381_2,
-        709.782_712_893_384,
-        1043.967_877_686_455_7,
-        5_057.669_176_436_761,
-        52_668.852_722_536_12,
-        1_054_315.546_865_141_7,
-        633_997_574.076_739,
-        5.764_607_523_034_236e+17,
-        1e20,
+        -750.0,
+        -1.7969970703125,
+        0.0,
+        2.6706581115722656250,
+        9.6968069076538085938,
+        38.007662773132324219,
+        224.05800342559814453,
+        1318.8293657302856445,
+        9901.8982133865356445,
+        104729.98977375030518,
+        1.7873714379758834839e6,
+        6.4666226364722251892e7,
+        9.6537874592561578751e9,
+        3.7284375517631785583e11,
+        5.764607523034236e+17,
         np.inf
     ]
-    print("Writing test cases for `lambert_w0_exp` to file")
-    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "W0EXP_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(mp.exp(x)))
+    print("Writing test cases for `wright_omega` to file")
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "WRIGHT_OMEGA_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(mp.exp(x)))
