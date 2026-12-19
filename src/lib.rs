@@ -50,6 +50,7 @@ pub use sw0::sp_lambert_w0;
 pub use sw0f::lambert_w0f;
 pub use swm1::sp_lambert_wm1;
 pub use swm1f::lambert_wm1f;
+#[allow(deprecated)]
 pub use w0xp::lambert_w0_exp;
 
 /// The floating point value closest to the negative reciprocal of e (-1/e), the branch point of the W function.
