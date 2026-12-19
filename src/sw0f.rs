@@ -83,6 +83,8 @@ pub fn lambert_w0f(z: f32) -> f32 {
                             // In this region Fukushima's approximation suffers from cancellation error
                             // and occationally has a large error.
                             // So here we write W_0(z) = z - z^2*R(z) and approximate R(z) as a minimax rational function in the variable t = z + 1/4.
+                            // The script that generated this rational function can be found in "scripts/fit_near_zero.py".
+
                             let t = z + 0.25;
                             z - z
                                 * z
@@ -95,13 +97,7 @@ pub fn lambert_w0f(z: f32) -> f32 {
                                         13.112_002,
                                         0.069_939_28,
                                     ],
-                                    [
-                                        1.0,
-                                        11.947_523,
-                                        42.511_723,
-                                        49.551_15,
-                                        14.492_761,
-                                    ],
+                                    [1.0, 11.947_523, 42.511_723, 49.551_15, 14.492_761],
                                 )
                         } else {
                             // W <= 0.854, X_1
