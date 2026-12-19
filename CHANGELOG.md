@@ -5,7 +5,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-- Improve the accuracy of the principal branch in the range -0.2 < z < 1.0.
+- Improve the accuracy and speed of the principal branch in the range
+ -0.2 < z < 1.0.
 - Change the name of `lambert_w0_exp` to `wright_omega`,
  but leave the old name as a deprecated and hidden alias.
 - Speed up the Wright omega function by using Fukushima's method.
