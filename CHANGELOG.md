@@ -6,7 +6,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## [2.3.1] - 2026-12-22
 
 - Documentation improvements.
-- Update the transitive dev-dependency on `serde`.
+- Update the transitive dev-dependency on `serde`, `serde_core`, `serde_derive` and `pin-project-lite`.
 
 ## [2.3.0] - 2026-12-19
 
