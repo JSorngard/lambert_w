@@ -38,7 +38,7 @@ is known at compile time the optimizer can often evaluate the entire function
 at compile time as well.
 
 This crate deviates from Fukushima's method close to zero on the principal branch,
-where a Taylor polynomial is used instead to improve the accuracy.
+where a different minimax rational function is used instead to improve the accuracy.
 
 ## Accuracy
 
