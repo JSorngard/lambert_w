@@ -1,5 +1,3 @@
-#![allow(clippy::excessive_precision)]
-
 use crate::generic_math::{exp, ln, rational_function};
 
 /// The [Wright ω function](https://en.wikipedia.org/wiki/Wright_Omega_Function), the inverse of ln(x) + x, computed on 32-bit floats with Fukushima's method [^1].
@@ -12,13 +10,13 @@ use crate::generic_math::{exp, ln, rational_function};
 /// ## Example
 ///
 /// ```
-/// use lambert_w::sp_wright_omega;
-/// use approx::assert_relative_eq;
+/// use lambert_w::wright_omegaf;
+/// use approx::assert_ulps_eq;
 ///
 /// let z = 1000.0;
-/// let ω = sp_wright_omega(z);
+/// let ω = wright_omegaf(z);
 ///
-/// assert_relative_eq!(ω, 993.09916947238910, max_relative = f64::from(f32::EPSILON));
+/// assert_ulps_eq!(ω, 993.09916947238910, max_ulps = 2);
 /// ```
 ///
 /// ## Reference
