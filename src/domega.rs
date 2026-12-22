@@ -2,7 +2,7 @@
 
 use crate::generic_math::{exp, ln, rational_function};
 
-/// The [Wright ω-function](https://en.wikipedia.org/wiki/Wright_Omega_Function), the inverse of ln(x) + x, computed to 50 bits of accuracy on 64-bit floats with Fukushima's method [^1].
+/// The [Wright ω function](https://en.wikipedia.org/wiki/Wright_Omega_Function), the inverse of ln(x) + x, computed to 50 bits of accuracy on 64-bit floats with Fukushima's method [^1].
 ///
 /// Related to the Lambert W function as ω(x) = W_0(e^x).
 ///
