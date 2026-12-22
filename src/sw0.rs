@@ -76,7 +76,7 @@ pub fn sp_lambert_w0(z: f64) -> f64 {
             if z <= 4_705.918_954_265_969_037_7 {
                 if z <= 30.539_142_109_510_895_244 {
                     if z <= 2.008_217_811_584_472_656_3 {
-                        if (MIN_TRICKY_Z..MAX_TRICKY_Z).contains(&z) {
+                        if (MIN_TRICKY_Z..=MAX_TRICKY_Z).contains(&z) {
                             // In this region Fukushima's approximation suffers from cancellation error
                             // and occationally has a large error.
                             // So here we write W_0(z) = z - z^2*R(z) and approximate R(z) as a minimax rational function in the variable t = z + 1/4.
