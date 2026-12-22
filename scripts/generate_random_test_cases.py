@@ -181,5 +181,23 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
         5.764607523034236e+17,
         np.inf
     ]
+    
     print("Writing test cases for `wright_omega` to file")
     print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "WRIGHT_OMEGA_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(mp.exp(x)))
+
+    critical_z_values = [
+        -750,
+        -1.5361328125,
+        0.0,
+        2.203125,
+        7.6552734375,
+        30.7646484375,
+        185.2001953125,
+        2190.048828125,
+        139137.1328125,
+        1e18,
+        np.inf
+    ]
+
+    print("Writing test cases for `sp_wright_omega` to file")
+    print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "SP_WRIGHT_OMEGA_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(mp.exp(x)))
