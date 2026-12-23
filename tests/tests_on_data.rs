@@ -192,7 +192,7 @@ fn test_wright_omegaf_at_random_values() {
             max_err = w0exp_err;
         }
         // println!("{w0exp_err} ulps error in sp_wright_omega at {x}");
-        assert_only_ulps_eq!(actual, expected, max_ulps = WF_MAX_ULPS);
+        assert_only_ulps_eq!(actual, expected, max_ulps = 5);
     }
     println!("max ulps error in wright_omegaf at random values: {max_err}");
 }
