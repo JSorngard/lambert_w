@@ -15,7 +15,7 @@ use core::{
 
 const MAX_ITERS: u8 = 255;
 
-/// Branch `k` of the complex valued Lambert W function computed
+/// Branch `k` of the complex valued [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function) computed
 /// on 64-bit floats with Halley's method.
 ///
 /// The return value is a tuple where the first element is the
@@ -83,7 +83,7 @@ pub fn lambert_w(k: i32, z_re: f64, z_im: f64, error_tolerance: f64) -> (f64, f6
     (w.re, w.im)
 }
 
-/// Branch `k` of the complex valued Lambert W function computed
+/// Branch `k` of the complex valued [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function) computed
 /// on 32-bit floats with Halley's method.
 ///
 /// The return value is a tuple where the first element is the

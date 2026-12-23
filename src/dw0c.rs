@@ -16,7 +16,7 @@ use crate::{
     MAX_TRICKY_Z, MIN_TRICKY_Z, NEG_INV_E, NEG_INV_E_CORRECTION, SMALLEST_F64_IN_DOMAIN,
 };
 
-/// The principal branch of the Lambert W function computed to 50 bits of accuracy on 64-bit floats with a method based on Fukushima's[^1].
+/// The principal branch of the [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function) computed to 50 bits of accuracy on 64-bit floats with a method based on Fukushima's[^1].
 ///
 /// The implementation follows the description in Fukushima's paper[^1] except around zero,
 /// where the function is expanded as W0(z) = z - z^2*R(z) and we approximate R as a minimax rational function instead,

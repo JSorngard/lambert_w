@@ -15,7 +15,7 @@ const NEG_INV_E: f32 = crate::NEG_INV_E as f32;
 const MIN_TRICKY_Z: f32 = crate::MIN_TRICKY_Z as f32;
 const MAX_TRICKY_Z: f32 = crate::MAX_TRICKY_Z as f32;
 
-/// The principal branch of the Lambert W function, computed on 32-bit floats with a method based on Fukushima's[^1].
+/// The principal branch of the [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function), computed on 32-bit floats with a method based on Fukushima's[^1].
 ///
 /// The implementation follows the description in Fukushima's paper[^1] except around zero,
 /// where the function is expanded as W0(z) = z - z^2*R(z) and we approximate R as a minimax rational function instead,
