@@ -346,8 +346,8 @@ pub fn wright_omega(x: f64) -> f64 {
                 } else {
                     if x < 5.764607523034236e+17 {
                         // The value in this if branch was obtained with a binary seach with `mpmath` in python.
-                        // Two terms in the asymptotic form of W_0(e^x).
-                        x - ln(x)
+                        // Single Newton correction applied to the asymptotic solution, x
+                        x * (1.0 - ln(x) / (x + 1.0))
                     } else {
                         // x is so large that the difference between x and ω(x) is less than what can be seen in the floating point representation.
                         // x can also be NAN, but then we want to return NAN, so this branch is correct then too.
