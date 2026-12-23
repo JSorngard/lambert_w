@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Add the `sp_wright_omega` function.
 - Add the `wright_omegaf` function.
+- Add `[must_use]` to `wright_omega`
+ (all the other omega functions also have this).
 
 ## [2.3.1] - 2026-12-22
 
