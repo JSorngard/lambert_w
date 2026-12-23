@@ -3,6 +3,10 @@
 This file contains the changes to the crate since version 0.1.1.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Add the `sp_wright_omega` function.
+
 ## [2.3.1] - 2026-12-22
 
 - Documentation improvements.

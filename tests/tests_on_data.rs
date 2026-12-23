@@ -7,12 +7,13 @@ mod common;
 mod test_data;
 
 use lambert_w::{
-    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1, wright_omega,
+    lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1,
+    sp_wright_omega, wright_omega,
 };
 use test_data::{
-    SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS,
-    W0_NEAR_ZERO_ANSWERS, W0_RANDOM_ANSWERS, WM1F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS,
-    WRIGHT_OMEGA_RANDOM_ANSWERS,
+    SP_W0_RANDOM_ANSWERS, SP_WM1_RANDOM_ANSWERS, SP_WRIGHT_OMEGA_RANDOM_ANSWERS,
+    W0F_NEAR_ZERO_ANSWERS, W0F_RANDOM_ANSWERS, W0_NEAR_ZERO_ANSWERS, W0_RANDOM_ANSWERS,
+    WM1F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS, WRIGHT_OMEGA_RANDOM_ANSWERS,
 };
 
 use common::{ulp_err32, ulp_err64, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
@@ -161,6 +162,21 @@ fn test_wright_omega_at_random_values() {
         }
         // println!("{w0exp_err} ulps error in wright_omega at {x}");
         assert_only_ulps_eq!(actual, expected, max_ulps = W_MAX_ULPS);
+    }
+    println!("max ulps error in wright_omega at random values: {max_err}");
+}
+
+#[test]
+fn test_sp_wright_omega_at_random_values() {
+    let mut max_err = 0.0;
+    for (x, expected) in Box::new(SP_WRIGHT_OMEGA_RANDOM_ANSWERS) {
+        let actual = sp_wright_omega(x);
+        let w0exp_err = ulp_err64(actual, expected);
+        if w0exp_err > max_err {
+            max_err = w0exp_err;
+        }
+        // println!("{w0exp_err} ulps error in sp_wright_omega at {x}");
+        assert_only_ulps_eq!(actual, expected, max_ulps = SP_W_MAX_ULPS);
     }
     println!("max ulps error in wright_omega at random values: {max_err}");
 }
