@@ -69,8 +69,8 @@ let Ω = lambert_w0(1.0);
 assert_ulps_eq!(Ω, 0.567143290409783873, epsilon = 0.0, max_ulps = 1);
 ```
 
-Here the answer is asserted to be within at most 2 ULPs from the closest `f64`
-to the true answer. Two ULPs lets the answer be two floating point values "off"
+Here the answer is asserted to be within at most one ULP from the closest `f64`
+to the true answer. One ULP lets the answer be one floating point value "off"
 the true answer. The function `lambert_w0` in the example above (and `lambert_wm1`
 as well) guarantee at least 50 bits of accuracy,
 which means that the result can be at most 2^(53 - 50) - 1 = 7 ULPs off.
