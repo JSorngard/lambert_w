@@ -23,6 +23,9 @@ use crate::generic_math::{exp, ln, rational_function};
 /// [^1]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020,
 #[must_use = "this is a pure function that only returns a value and has no side effects"]
 pub fn sp_wright_omega(x: f64) -> f64 {
+    // The critical arguments in the if-statements are from table 1 in the paper.
+    // The coefficients in the rational functions are from tables 3 to 10 in the paper.
+
     if x < 0.0 {
         if x < -747.0 {
             0.0
