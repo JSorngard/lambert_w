@@ -5,7 +5,7 @@ use crate::generic_math::{exp, ln, rational_function};
 /// Related to the Lambert W function as ω(x) = W_0(e^x).
 ///
 /// Uses the same approximation as [`sp_wright_omega`](crate::sp_wright_omega), but computes it with 32-bit floats,
-/// which results in reduced accuracy.
+/// which may result in reduced accuracy. Exhaustive tests have shown a maximum error of 5 ULPs.
 ///
 /// ## Example
 ///
