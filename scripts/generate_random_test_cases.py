@@ -8,32 +8,29 @@
 
 import math
 import os
-import struct
 
 import numpy as np
 import mpmath as mp
 
-def f32(x: float) -> float:
+def f32(x: float) -> np.float32:
     """Truncates a float value to 32-bits in the same way that C does and returns the resulting value"""
-    return struct.unpack("f", struct.pack("f", x))[0]
+    return np.float32(x)
 
-def f64(x: float) -> float:
+def f64(x: float) -> np.float64:
     """Does the same as `f32` but for a 64-bit float"""
-    return struct.unpack("d", struct.pack("d", x))[0]
+    return np.float64(x)
 
-def f32_next_down(x: float) -> float:
-    bits = struct.unpack("I", struct.pack("f", x))[0]
-    return struct.unpack("f", struct.pack("I", bits + 1))[0]
+def f32_next_down(x: np.float32) -> np.float32:
+    return np.nextafter(x, -np.inf)
 
-def f32_next_up(x: float) -> float:
-    bits = struct.unpack("I", struct.pack("f", x))[0]
-    return struct.unpack("f", struct.pack("I", bits - 1))[0]
+def f32_next_up(x: np.float32) -> np.float32:
+    return np.nextafter(x, np.inf)
 
-def f64_next_down(x: float) -> float:
-    return math.nextafter(x, 0)
+def f64_next_down(x: np.float64) -> np.float64:
+    return np.nextafter(x, -np.inf)
 
-def f64_next_up(x: float) -> float:
-    return math.nextafter(x, math.inf)
+def f64_next_up(x: np.float64) -> np.float64:
+    return np.nextafter(x, np.inf)
 
 NUM_RANDOM_VALUES_PER_SECTION: int = 1_000
 
@@ -46,7 +43,7 @@ def print_test_cases(critical_z_values: list[float], cast, next_down, next_up, n
     output.write(f"pub const {name}: [({rust_type}, {rust_type}); {len(z_set)}] = [\n")
     for x in z_set:
         with mp.workdps(100):
-            mpw = function(mp.mpf(x))
+            mpw = function(mp.mpf(float(x)))
             if isinstance(mpw, mp.mpc):
                 print(f"Skipping {mpw} at {x=}")
                 continue
@@ -57,7 +54,7 @@ def print_test_cases(critical_z_values: list[float], cast, next_down, next_up, n
                     expected = "-" + rust_type + "::INFINITY"
                 else:
                     expected = rust_type + "::INFINITY"
-        output.write(f"    ({repr(x)}, {expected}),\n")
+        output.write(f"    ({repr(float(x))}, {expected}),\n")
     output.write("];\n")
 
 np.random.seed(2026102821)
@@ -201,3 +198,7 @@ with open("tests/test_data/random_test_cases.rs", "w") as f:
 
     print("Writing test cases for `sp_wright_omega` to file")
     print_test_cases(critical_z_values, f64, f64_next_down, f64_next_up, "SP_WRIGHT_OMEGA_RANDOM_ANSWERS", "f64", f, lambda x: mp.lambertw(mp.exp(x)))
+
+    critical_z_values = [f32(z) for z in critical_z_values[:-1]]
+    print("Writing test cases for `wright_omegaf` to file")
+    print_test_cases(critical_z_values, f32, f32_next_down, f32_next_up, "WRIGHT_OMEGAF_RANDOM_ANSWERS", "f32", f, lambda x: mp.lambertw(mp.exp(x)))

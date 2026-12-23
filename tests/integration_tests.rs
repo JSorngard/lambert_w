@@ -9,7 +9,8 @@ use common::{SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
 use lambert_w::{
     lambert_w, lambert_w0, lambert_w0f, lambert_wf, lambert_wm1, lambert_wm1f, sp_lambert_w0,
-    sp_lambert_wm1, wright_omega, NEG_INV_E, OMEGA, SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN,
+    sp_lambert_wm1, sp_wright_omega, wright_omega, wright_omegaf, NEG_INV_E, OMEGA,
+    SMALLEST_F32_IN_DOMAIN, SMALLEST_F64_IN_DOMAIN,
 };
 
 #[allow(deprecated)]
@@ -950,6 +951,36 @@ fn wright_omega_at_some_special_values() {
     assert_eq!(wright_omega(-748.0), 0.0);
     assert_eq!(wright_omega(1e300), 1e300);
     assert_only_ulps_eq!(wright_omega(0.0), OMEGA, max_ulps = W_MAX_ULPS);
+}
+
+#[test]
+fn sp_wright_omega_at_some_special_values() {
+    assert_eq!(sp_wright_omega(-1000.0), 0.0);
+    assert_only_ulps_eq!(
+        sp_wright_omega((f64::next_up(0.0).ln()).next_down()),
+        4.94e-324,
+        max_ulps = W_MAX_ULPS
+    );
+    assert_eq!(sp_wright_omega(-746.0), 0.0);
+    assert_eq!(sp_wright_omega(-747.0), 0.0);
+    assert_eq!(sp_wright_omega(-748.0), 0.0);
+    assert_eq!(sp_wright_omega(1e300), 1e300);
+    assert_only_ulps_eq!(sp_wright_omega(0.0), OMEGA, max_ulps = SP_W_MAX_ULPS);
+}
+
+#[test]
+fn wright_omegaf_at_some_special_values() {
+    assert_eq!(wright_omegaf(-1000.0), 0.0);
+    assert_only_ulps_eq!(
+        wright_omegaf((f32::next_up(0.0).ln()).next_down()),
+        4.94e-324,
+        max_ulps = W_MAX_ULPS
+    );
+    assert_eq!(wright_omegaf(-746.0), 0.0);
+    assert_eq!(wright_omegaf(-747.0), 0.0);
+    assert_eq!(wright_omegaf(-748.0), 0.0);
+    assert_eq!(wright_omegaf(1e30), 1e30);
+    assert_only_ulps_eq!(wright_omegaf(0.0), OMEGA as f32, max_ulps = WF_MAX_ULPS);
 }
 
 // This function us just an alias for wright_omega,
