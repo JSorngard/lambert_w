@@ -123,7 +123,7 @@ use approx::assert_ulps_eq;
 
 let ω = wright_omega(1000.0);
 
-assert_ulps_eq!(993.09916947238910, epsilon = 0.0, max_ulps = 1);
+assert_ulps_eq!(ω, 993.09916947238910, epsilon = 0.0, max_ulps = 1);
 ```
 
 The macros in the examples above that compare floating point values are from the
