@@ -6,7 +6,9 @@ use crate::generic_math::{exp, ln, rational_function};
 ///
 /// Related to the Lambert W function as ω(x) = W_0(e^x).
 ///
-/// ## Example
+/// ## Examples
+///
+/// #### Basic usage
 ///
 /// ```
 /// use lambert_w::sp_wright_omega;
@@ -16,6 +18,25 @@ use crate::generic_math::{exp, ln, rational_function};
 /// let ω = sp_wright_omega(z);
 ///
 /// assert_relative_eq!(ω, 993.09916947238910, max_relative = f64::from(f32::EPSILON));
+/// ```
+///
+/// #### Edge cases
+///
+/// An input of negative infinity gives zero, and positive infinity gives positive infinity:
+///
+/// ```
+/// use lambert_w::sp_wright_omega;
+///
+/// assert_eq!(sp_wright_omega(f64::NEG_INFINITY), 0.0);
+/// assert_eq!(sp_wright_omega(f64::INFINITY), f64::INFINITY);
+/// ```
+///
+/// An input of [`NAN`](f64::NAN) gives `NAN`:
+///
+/// ```
+/// use lambert_w::sp_wright_omega;
+///
+/// assert!(sp_wright_omega(f64::NAN).is_nan());
 /// ```
 ///
 /// ## Reference

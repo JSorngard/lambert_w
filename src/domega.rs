@@ -6,7 +6,9 @@ use crate::generic_math::{exp, ln, rational_function};
 ///
 /// Related to the Lambert W function as ω(x) = W_0(e^x).
 ///
-/// ## Example
+/// ## Examples
+///
+/// #### Basic usage
 ///
 /// ```
 /// use lambert_w::wright_omega;
@@ -18,6 +20,24 @@ use crate::generic_math::{exp, ln, rational_function};
 /// assert_ulps_eq!(ω, 993.09916947238910, epsilon = 0.0, max_ulps = 1);
 /// ```
 ///
+/// #### Edge cases
+///
+/// An input of negative infinity gives zero, and positive infinity gives positive infinity:
+///
+/// ```
+/// use lambert_w::wright_omega;
+///
+/// assert_eq!(wright_omega(f64::NEG_INFINITY), 0.0);
+/// assert_eq!(wright_omega(f64::INFINITY), f64::INFINITY);
+/// ```
+///
+/// An input of [`NAN`](f64::NAN) gives `NAN`:
+///
+/// ```
+/// use lambert_w::wright_omega;
+///
+/// assert!(wright_omega(f64::NAN).is_nan());
+/// ```
 /// ## Reference
 ///
 /// [^1]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020,
