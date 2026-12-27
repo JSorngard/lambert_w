@@ -13,8 +13,7 @@
 
 This crate provides fast and accurate evaluation of the real valued parts of the
 principal and secondary branches of the [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function),
-the inverse of x*e^x, with an extended version of the method of Toshio Fukushima
-[^1]. The execution speed is of the same order as computing the natural logarithm,
+the inverse of x*e^x, with an extended version of the method of Toshio Fukushima [^1]. The execution speed is of the same order as computing the natural logarithm,
 and the accuracy is either 24 or 50 bits depending on user choice.
 This crate also provides a slower iterative evaluation method for all branches
 on the complex plane.
@@ -115,7 +114,7 @@ assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 2);
 assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
-Evaluate the [Wright ω function](https://en.wikipedia.org/wiki/Wright_omega_function), related to the W function as ω(z) = W0(e^z):
+Evaluate the [Wright ω function](https://en.wikipedia.org/wiki/Wright_omega_function), related to the W function as ω(z) = W0(e^z), also with Fukushima's method [^2]:
 
 ```rust
 use lambert_w::wright_omega;
@@ -188,7 +187,9 @@ dual licensed as above, without any additional terms or conditions.
 [`approx`]: https://crates.io/crates/approx
 [`libm`]: https://crates.io/crates/libm
 
-## Reference
+## References
 
 [^1]: Toshio Fukushima. **Precise and fast computation of Lambert W function by piecewise minimax rational function approximation with variable transformation**.
 DOI: [10.13140/RG.2.2.30264.37128](https://doi.org/10.13140/RG.2.2.30264.37128). November 2020.
+
+/// [^2]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020,
