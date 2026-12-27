@@ -115,7 +115,7 @@ assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 2);
 assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
-Evaluate the Wright ω function, related to the W function as ω(z) = W0(e^z):
+Evaluate the [Wright ω function](https://en.wikipedia.org/wiki/Wright_omega_function), related to the W function as ω(z) = W0(e^z):
 
 ```rust
 use lambert_w::wright_omega;
