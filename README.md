@@ -121,7 +121,7 @@ Evaluate the Wright ω function, related to the W function as ω(z) = W0(e^z):
 use lambert_w::wright_omega;
 use approx::assert_ulps_eq;
 
-let ω = wright_omega(1000);
+let ω = wright_omega(1000.0);
 
 assert_ulps_eq!(993.09916947238910, epsilon = 0.0, max_ulps = 1);
 ```
