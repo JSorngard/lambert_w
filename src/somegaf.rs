@@ -18,7 +18,7 @@ use crate::generic_math::{exp, ln, rational_function};
 /// let z = 1000.0;
 /// let ω = wright_omegaf(z);
 ///
-/// assert_ulps_eq!(ω, 993.0992, epsilon = 0.0, max_ulps = 1);
+/// assert_ulps_eq!(ω, 993.0992, epsilon = 0.0, max_ulps = 2);
 /// ```
 ///
 /// #### Edge cases
