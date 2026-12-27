@@ -7,7 +7,9 @@ use crate::generic_math::{exp, ln, rational_function};
 /// Uses the same approximation as [`sp_wright_omega`](crate::sp_wright_omega), but computes it with 32-bit floats,
 /// which may result in reduced accuracy. Exhaustive tests have shown a maximum error of 5 ULPs.
 ///
-/// ## Example
+/// ## Examples
+///
+/// #### Basic usage
 ///
 /// ```
 /// use lambert_w::wright_omegaf;
@@ -16,7 +18,26 @@ use crate::generic_math::{exp, ln, rational_function};
 /// let z = 1000.0;
 /// let ω = wright_omegaf(z);
 ///
-/// assert_ulps_eq!(ω, 993.0992, max_ulps = 2);
+/// assert_ulps_eq!(ω, 993.0991_6, epsilon = 0.0, max_ulps = 1);
+/// ```
+///
+/// #### Edge cases
+///
+/// An input of negative infinity gives zero, and positive infinity gives positive infinity:
+///
+/// ```
+/// use lambert_w::wright_omegaf;
+///
+/// assert_eq!(wright_omegaf(f32::NEG_INFINITY), 0.0);
+/// assert_eq!(wright_omegaf(f32::INFINITY), f32::INFINITY);
+/// ```
+///
+/// An input of [`NAN`](f32::NAN) gives `NAN`:
+///
+/// ```
+/// use lambert_w::wright_omegaf;
+///
+/// assert!(wright_omegaf(f32::NAN).is_nan());
 /// ```
 ///
 /// ## Reference
