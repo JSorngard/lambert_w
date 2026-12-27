@@ -25,7 +25,7 @@ use crate::generic_math::{exp, ln, rational_function};
 /// An input of negative infinity gives zero, and positive infinity gives positive infinity:
 ///
 /// ```
-/// use lambert_w::wright_omega
+/// use lambert_w::wright_omega;
 ///
 /// assert_eq!(wright_omega(f64::NEG_INFINITY), 0.0);
 /// assert_eq!(wright_omega(f64::INFINITY), f64::INFINITY);
