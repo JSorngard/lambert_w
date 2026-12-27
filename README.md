@@ -115,6 +115,17 @@ assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 2);
 assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
+Evaluate the Wright ω function, related to the W function as ω(z) = W0(e^z):
+
+```rust
+use lambert_w::wright_omega;
+use approx::assert_ulps_eq;
+
+let ω = wright_omega(1000.0);
+
+assert_ulps_eq!(ω, 993.09916947238910, epsilon = 0.0, max_ulps = 1);
+```
+
 The macros in the examples above that compare floating point values are from the
 [`approx`][] crate, and are used in the documentation examples of this crate.
 
