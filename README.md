@@ -131,7 +131,7 @@ The macros in the examples above that compare floating point values are from the
 
 ### Arbitrary branches in the complex plane
 
-Functions are provided that can evaluate any arbitrary branch at any arbitrary
+Functions are provided that can evaluate any arbitrary branch of the W function at any arbitrary
 complex input to a given error tolerance:
 
 ```rust
