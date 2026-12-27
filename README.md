@@ -192,4 +192,4 @@ dual licensed as above, without any additional terms or conditions.
 [^1]: Toshio Fukushima. **Precise and fast computation of Lambert W function by piecewise minimax rational function approximation with variable transformation**.
 DOI: [10.13140/RG.2.2.30264.37128](https://doi.org/10.13140/RG.2.2.30264.37128). November 2020.
 
-/// [^2]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020,
+[^2]: Toshio Fukushima, **Fast computation of Wright ω function by piecewise minimax rational function approximation**, DOI: [10.13140/RG.2.2.27086.28481](https://doi.org/10.13140/RG.2.2.27086.28481), October 2020,
