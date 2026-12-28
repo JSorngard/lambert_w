@@ -74,9 +74,10 @@ Here the answer is asserted to be within at most one ULP from the closest `f64`
 to the true answer. One ULP lets the answer be one floating point value "off"
 the true answer. The function `lambert_w0` in the example above (and `lambert_wm1`
 as well) guarantee at least 50 bits of accuracy,
-which means that the result can be at most 2<sup>53 - 50</sup> - 1 = 7 ULPs off.
-The examples in the documentation of this crate will accept
-the smallest error that passes the test.
+which means that the result can be at most 2<sup>53 - 50</sup> - 1 = 7 ULPs off
+the float closest to the true answer.
+The examples in the documentation of this crate will accept the smallest error
+that passes the test.
 
 Evaluate the secondary branch of the Lambert W function at -ln(2)/2:
 
