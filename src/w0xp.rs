@@ -5,7 +5,7 @@ use crate::wright_omega;
 
 #[deprecated(since = "2.3.0", note = "use `wright_omega` instead")]
 #[doc(hidden)]
-/// Computes W_0(e^z) without undue overflow.
+/// Computes W<sub>0</sub>(e<sup>z</sup>) without undue overflow.
 ///
 /// This is equal to the Wright omega function, so this function just delegates to [`wright_omega`].
 ///

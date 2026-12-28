@@ -13,7 +13,8 @@
 
 This crate provides fast and accurate evaluation of the real valued parts of the
 principal and secondary branches of the [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function),
-the inverse of x*e^x, with an extended version of the method of Toshio Fukushima[^1].
+the inverse of x·e<sup>x</sup>,
+with an extended version of the method of Toshio Fukushima[^1].
 The execution speed is of the same order as computing the natural logarithm,
 and the accuracy is either 24 or 50 bits depending on user choice.
 This crate also provides a slower iterative evaluation method for all branches
@@ -73,7 +74,7 @@ Here the answer is asserted to be within at most one ULP from the closest `f64`
 to the true answer. One ULP lets the answer be one floating point value "off"
 the true answer. The function `lambert_w0` in the example above (and `lambert_wm1`
 as well) guarantee at least 50 bits of accuracy,
-which means that the result can be at most 2^(53 - 50) - 1 = 7 ULPs off.
+which means that the result can be at most 2<sup>53 - 50</sup> - 1 = 7 ULPs off.
 The examples in the documentation of this crate will accept
 the smallest error that passes the test.
 
@@ -116,7 +117,8 @@ assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
 Evaluate the [Wright ω function](https://en.wikipedia.org/wiki/Wright_omega_function),
-related to the W function as ω(z) = W0(e^z), also with Fukushima's method[^2]:
+related to the W function as ω(z) = W<sub>0</sub>(e<sup>z</sup>), also with
+Fukushima's method[^2]:
 
 ```rust
 use lambert_w::wright_omega;
