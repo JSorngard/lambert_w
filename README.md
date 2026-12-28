@@ -13,7 +13,8 @@
 
 This crate provides fast and accurate evaluation of the real valued parts of the
 principal and secondary branches of the [Lambert W function](https://en.wikipedia.org/wiki/Lambert_W_function),
-the inverse of x*e^x, with an extended version of the method of Toshio Fukushima [^1]. The execution speed is of the same order as computing the natural logarithm,
+the inverse of x*e^x, with an extended version of the method of Toshio Fukushima[^1].
+The execution speed is of the same order as computing the natural logarithm,
 and the accuracy is either 24 or 50 bits depending on user choice.
 This crate also provides a slower iterative evaluation method for all branches
 on the complex plane.
@@ -114,7 +115,8 @@ assert_ulps_eq!(small, -714.9686572379665, epsilon = 0.0, max_ulps = 2);
 assert_ulps_eq!(big, 703.2270331047702, epsilon = 0.0, max_ulps = 2);
 ```
 
-Evaluate the [Wright ω function](https://en.wikipedia.org/wiki/Wright_omega_function), related to the W function as ω(z) = W0(e^z), also with Fukushima's method [^2]:
+Evaluate the [Wright ω function](https://en.wikipedia.org/wiki/Wright_omega_function),
+related to the W function as ω(z) = W0(e^z), also with Fukushima's method[^2]:
 
 ```rust
 use lambert_w::wright_omega;
@@ -130,8 +132,8 @@ The macros in the examples above that compare floating point values are from the
 
 ### Arbitrary branches in the complex plane
 
-Functions are provided that can evaluate any arbitrary branch of the W function at any arbitrary
-complex input to a given error tolerance:
+Functions are provided that can evaluate any arbitrary branch of the W function
+at any arbitrary complex input to a given error tolerance:
 
 ```rust
 use lambert_w::{lambert_w, lambert_wf};
