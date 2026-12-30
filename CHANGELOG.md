@@ -3,6 +3,11 @@
 This file contains the changes to the crate since version 0.1.1.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Add a small example program that responds with the values of the two branches
+ of the W function and the omega function at the given values.
+
 ## [2.4.2] - 2026-12-28
 
 - Documentation improvements.
