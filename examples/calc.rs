@@ -18,7 +18,7 @@ struct Args {
 }
 
 fn main() {
-    let messages: Vec<String> = Args::parse()
+    let messages: Box<[String]> = Args::parse()
         .values
         .into_iter()
         .map(|z| {
