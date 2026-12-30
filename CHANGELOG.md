@@ -5,6 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+- `#![forbid]` slice indexing.
 - Add a small example program that responds with the values of the two branches
  of the W function and the omega function at the given values.
 
