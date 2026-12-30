@@ -8,6 +8,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `#![forbid]` slice indexing.
 - Add a small example program that responds with the values of the two branches
  of the W function and the omega function at the given values.
+- Update the `approx` dev-dependency from 0.7.0 to 0.7.2.
 
 ## [2.4.2] - 2026-12-28
 
