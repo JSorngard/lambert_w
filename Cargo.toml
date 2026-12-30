@@ -24,6 +24,7 @@ approx = { version = "0.7.0", default-features = false }
 criterion = { version = "0.8.2", features = ["html_reports"] }
 rand = { version = "0.10.2", default-features = false }
 kuva = "0.6.0"
+clap = { version = "4", default-features = false, features = ["derive"]}
 
 [features]
 default = ["libm"]
@@ -61,3 +62,6 @@ harness = false
 
 [[example]]
 name = "plot"
+
+[[example]]
+name = "calc"
