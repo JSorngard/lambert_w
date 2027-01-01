@@ -28,6 +28,7 @@ fn f64_to_big_float(x: f64) -> Float {
     Float::try_from(x).unwrap().with_precision(DPS).value()
 }
 
+/// Returns the value of the principal branch of the Lambert W function exactly by using arbitrary precision floats in a fourth order Householder iteration.
 fn lambert_w0_reference(z: f64) -> f64 {
     if z == 0.0 {
         return 0.0;
@@ -54,6 +55,7 @@ fn lambert_w0_reference(z: f64) -> f64 {
     result.to_f64().value()
 }
 
+/// Returns the value of the secondary branch of the Lambert W function exactly by using arbitrary precision floats in a fourth order Householder iteration.
 fn lambert_wm1_reference(z: f64) -> f64 {
     let w = lambert_wm1(z);
 
@@ -76,6 +78,7 @@ fn lambert_wm1_reference(z: f64) -> f64 {
     result.to_f64().value()
 }
 
+/// Returns the value of the Wright omega function exactly by using arbitrary precision floats in a fourth order Householder iteration.
 fn wright_omega_reference(z: f64) -> f64 {
     let o = wright_omega(z);
 
