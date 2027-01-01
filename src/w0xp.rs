@@ -14,6 +14,7 @@ use crate::wright_omega;
 /// Basic usage:
 ///
 /// ```
+/// # #[allow(deprecated)]
 /// use lambert_w::lambert_w0_exp;
 /// use approx::assert_ulps_eq;
 ///
