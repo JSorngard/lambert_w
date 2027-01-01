@@ -165,8 +165,8 @@ fn compare_with_references_between_neg_inv_e_and_zero() {
         for z in Uniform::new_inclusive(min_z, max_z)
             .unwrap()
             .sample_iter(SmallRng::seed_from_u64(SEED))
-            .take(RANDOM_TEST_SIZE as usize) {
-
+            .take(RANDOM_TEST_SIZE as usize)
+        {
             let z = -z;
 
             let actual = lambert_w0(z);
