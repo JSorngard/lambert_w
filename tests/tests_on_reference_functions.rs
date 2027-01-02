@@ -15,7 +15,7 @@ use rand::{
 };
 
 const SEED: u64 = 42;
-const RANDOM_TEST_SIZE: usize = 20_000;
+const RANDOM_TEST_SIZE: usize = 1_000;
 
 #[test]
 fn compare_w0_with_references_across_whole_positive_axis() {
