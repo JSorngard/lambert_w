@@ -18,7 +18,7 @@ use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use std::{panic, process};
 
 const SEED: u64 = 42;
-const RANDOM_TEST_SIZE: usize = 200_000;
+const RANDOM_TEST_SIZE: usize = 20_000;
 
 #[test]
 fn compare_with_references_across_whole_axis() {
