@@ -15,6 +15,9 @@ use rand::{
 };
 
 const SEED: u64 = 42;
+// The number of random tests per magnitude.
+// Ideally this would be ~200_000,
+// but the reference functions are too slow.
 const RANDOM_TEST_SIZE: usize = 1_000;
 
 #[test]
