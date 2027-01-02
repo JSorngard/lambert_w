@@ -3,6 +3,9 @@
 
 //! Some common functionality and definitions for the two different integration test crates.
 
+// Not all test modules use all the functionality in here.
+#![allow(dead_code)]
+
 #[macro_export]
 /// Delegates to the [`assert_ulps_eq!`] macro while setting `epsilon` to 0.0.
 macro_rules! assert_only_ulps_eq {
@@ -44,7 +47,6 @@ pub const SP_W_MAX_ULPS: u32 =
 
 /// Returns the distance between `got` and `exact` in ulps.
 /// Sometimes useful when debugging the tests.
-#[allow(dead_code)]
 pub const fn ulp_err64(got: f64, exact: f64) -> f64 {
     if got == exact {
         return 0.0;
@@ -57,7 +59,6 @@ pub const fn ulp_err64(got: f64, exact: f64) -> f64 {
 }
 
 /// Same as [`ulp_err64`] but for 32-bit floats.
-#[allow(dead_code)]
 pub const fn ulp_err32(got: f32, exact: f32) -> f32 {
     if got == exact {
         return 0.0;

@@ -6,6 +6,7 @@
 mod common;
 mod test_data;
 
+use common::{ulp_err32, ulp_err64, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 use lambert_w::{
     lambert_w0, lambert_w0f, lambert_wm1, lambert_wm1f, sp_lambert_w0, sp_lambert_wm1,
     sp_wright_omega, wright_omega, wright_omegaf,
@@ -16,8 +17,6 @@ use test_data::{
     WM1F_RANDOM_ANSWERS, WM1_RANDOM_ANSWERS, WRIGHT_OMEGAF_RANDOM_ANSWERS,
     WRIGHT_OMEGA_RANDOM_ANSWERS,
 };
-
-use common::{ulp_err32, ulp_err64, SP_W_MAX_ULPS, WF_MAX_ULPS, W_MAX_ULPS};
 
 use approx::assert_ulps_eq;
 
