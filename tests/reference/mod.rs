@@ -2,11 +2,14 @@
 
 use dashu::{
     float::{round::mode::HalfEven, FBig},
+    ibig,
     integer::IBig,
 };
 use lambert_w::{lambert_w0, lambert_wm1, wright_omega};
 
 const DPS: usize = 80;
+const BIG_THREE: IBig = ibig!(3);
+const BIG_FIVE: IBig = ibig!(5);
 
 type Float = FBig<HalfEven, 2>;
 
@@ -34,9 +37,8 @@ pub(crate) fn lambert_w0_reference(z: f64) -> f64 {
     let rq: Float = (&wq / &zq).ln() + &wq;
     let wqp1: Float = &wq + 1;
     let term1: Float = (&wq * &rq) / &wqp1;
-    let term2: Float = -&wq * &rq * &rq / (2 * wqp1.powi(IBig::from(3)));
-    let term3: Float =
-        (&wq * (1 - 2 * &wq)) * rq.powi(IBig::from(3)) / (6 * wqp1.powi(IBig::from(5)));
+    let term2: Float = -&wq * &rq * &rq / (2 * wqp1.powi(BIG_THREE));
+    let term3: Float = (&wq * (1 - 2 * &wq)) * rq.powi(BIG_THREE) / (6 * wqp1.powi(BIG_FIVE));
     let result: Float = wq + term1 + term2 + term3;
     result.to_f64().value()
 }
@@ -57,9 +59,8 @@ pub(crate) fn lambert_wm1_reference(z: f64) -> f64 {
     let rq: Float = (&wq / &zq).ln() + &wq;
     let wqp1: Float = &wq + 1;
     let term1: Float = (&wq * &rq) / &wqp1;
-    let term2: Float = -&wq * &rq * &rq / (2 * wqp1.powi(IBig::from(3)));
-    let term3: Float =
-        (&wq * (1 - 2 * &wq)) * rq.powi(IBig::from(3)) / (6 * wqp1.powi(IBig::from(5)));
+    let term2: Float = -&wq * &rq * &rq / (2 * wqp1.powi(BIG_THREE));
+    let term3: Float = (&wq * (1 - 2 * &wq)) * rq.powi(BIG_THREE) / (6 * wqp1.powi(BIG_FIVE));
     let result: Float = wq + term1 + term2 + term3;
     result.to_f64().value()
 }
@@ -84,9 +85,8 @@ pub(crate) fn wright_omega_reference(z: f64) -> f64 {
     let rq: Float = (&wq).ln() + &wq - &zq;
     let wqp1: Float = &wq + 1;
     let term1: Float = (&wq * &rq) / &wqp1;
-    let term2: Float = -&wq * &rq * &rq / (2 * wqp1.powi(IBig::from(3)));
-    let term3: Float =
-        (&wq * (1 - 2 * &wq)) * rq.powi(IBig::from(3)) / (6 * wqp1.powi(IBig::from(5)));
+    let term2: Float = -&wq * &rq * &rq / (2 * wqp1.powi(BIG_THREE));
+    let term3: Float = (&wq * (1 - 2 * &wq)) * rq.powi(BIG_THREE) / (6 * wqp1.powi(BIG_FIVE));
     let result: Float = wq + term1 + term2 + term3;
     result.to_f64().value()
 }
